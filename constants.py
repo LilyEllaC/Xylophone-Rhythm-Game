@@ -1,0 +1,69 @@
+import pygame
+# pylint: disable=no-member
+pygame.init()
+
+
+# game set up
+WIDTH, HEIGHT = 900, 600
+FPS = 30
+FPS_SCALING = 30 / FPS
+CLOCK = pygame.time.Clock()
+WINDOW_CAPTION = "Hidden Words Square"
+SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption(WINDOW_CAPTION)
+
+
+# colours
+LIGHT_RED = (255, 92, 92)
+RED = (255, 0, 0)
+DARK_RED = (137, 0, 0)
+LIGHT_ORANGE = (255, 180, 92)
+ORANGE = (255, 137, 0)
+DARK_ORANGE = (137, 68, 0)
+LIGHT_YELLOW = (255,255, 171)
+YELLOW = (255, 255, 0)
+DARK_YELLOW = (137, 137, 0)
+LIGHT_GREEN = (125, 255, 125)
+GREEN = (0, 230, 15)
+DARK_GREEN = (0, 150, 0)
+LIGHT_TEAL = (118, 243, 210)
+TEAL = (0, 160, 160)
+DARK_TEAL = (0, 120, 120)
+LIGHT_BLUE = (0, 230, 255)
+BLUE = (0, 0, 255)
+DARK_BLUE = (0, 0, 170)
+LIGHT_PURPLE = (218, 129, 255)
+PURPLE = (179, 0, 255)
+DARK_PURPLE = (100, 0, 150)
+LIGHT_MAGENTA = (255, 159, 255)
+MAGENTA = (255, 0, 255)
+DARK_MAGENTA = (182, 0, 182)
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+LIGHT_GRAY = (200, 200, 200)
+GRAY = (147, 147, 147)
+DARK_GRAY = (100, 100, 100)
+LIGHT_RED = (210, 76, 76)
+
+COLOUROPTIONS=[LIGHT_RED, RED, DARK_RED, LIGHT_ORANGE, ORANGE, DARK_ORANGE, LIGHT_YELLOW, YELLOW, DARK_YELLOW, LIGHT_GREEN, GREEN, DARK_GREEN, LIGHT_TEAL, TEAL, DARK_TEAL, LIGHT_BLUE, BLUE, DARK_BLUE, LIGHT_PURPLE, PURPLE, DARK_PURPLE, LIGHT_MAGENTA, MAGENTA, DARK_MAGENTA]
+
+
+#typing    
+pygame.font.init()
+FONT_TYPE = None
+FONT10 = pygame.font.Font(FONT_TYPE, 10)
+FONT15 = pygame.font.Font(FONT_TYPE, 15)
+FONT20 = pygame.font.Font(FONT_TYPE, 20)
+FONT25 = pygame.font.Font(FONT_TYPE, 25)
+FONT30 = pygame.font.Font(FONT_TYPE, 30)
+FONT35 = pygame.font.Font(FONT_TYPE, 35)
+FONT40 = pygame.font.Font(FONT_TYPE, 40)
+FONT45 = pygame.font.Font(FONT_TYPE, 45)
+FONT50 = pygame.font.Font(FONT_TYPE, 50)
+FONT55 = pygame.font.Font(FONT_TYPE, 55)
+FONT60 = pygame.font.Font(FONT_TYPE, 60)
+FONT75 = pygame.font.Font(FONT_TYPE, 75)
+FONT150 = pygame.font.Font(FONT_TYPE, 150)
+FONT200 = pygame.font.Font(FONT_TYPE, 200)
+
+FONTS = [FONT150, FONT10, FONT15, FONT20, FONT25, FONT30, FONT35, FONT40, FONT45, FONT50, FONT55, FONT60]
