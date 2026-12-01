@@ -21,6 +21,7 @@ class XyloKeys:
         self.colour=self.colour1
         self.height = 120
         self.y=const.HEIGHT-(self.height+55)
+        self.keyHitTime=-100
 
         #actual rectangle shape
         self.rect=pygame.Rect(self.x, self.y, self.width, self.height)
@@ -46,14 +47,88 @@ class XyloKeys:
         #checking for a key press
         self.hitKey()
 
-
-
     def hitKey(self):
         key=pygame.key.get_pressed()
         if key[self.key]:
             self.colour=self.colour2
             self.pawY=self.y
+            self.keyHitTime=pygame.time.get_ticks()/1000
         else:
             self.colour=self.colour1
             self.pawY=self.y+self.height
+
+
+class Bone:
+    def __init__(self, xPos, yPos, speed, width):
+        #variables
+        self.x=xPos
+        self.y=yPos
+        self.speed=speed
+        self.width=width
+        self.height=width/3
+
+        #moving stuff
+        self.moving=False
+
+        #appearance
+        image=pygame.image.load("bone.svg")
+        self.image=pygame.transform.scale(image, (self.width, self.height))
+        self.rect=self.image.get_rect()
+        
+
+    def draw(self):
+        const.SCREEN.blit(self.image, (self.x, self.y))
+
+        if self.moving:
+            self.move()
+
+    def move(self):
+        self.y+=self.speed
+        self.rect.y=self.y
+        self.rect.x=self.x
+
+        
+class DropBone:
+    def __init__(self, music, tempo):
+        self.music
+
+class Music:
+    def __init__ (self, musicFile):
+
+        self.music=[]
+        
+        #get the info from the file
+        with open(musicFile, "r", encoding="utf-8") as file:
+            for line in file:
+                self.music.append(line.strip())
+
+        self.tempo=self.music[0]
+        self.notes=self.music[1]
+        self.music=self.music[3:]
+
+        self.time=pygame.time.get_ticks()
+        self.barNum=0
+        self.halfBeatNum=1
+
+        #go from frames per s to frames per half beat
+        self.FPB=const.FPS*60/(self.tempo*2)
+        print(self.FPB)
+
+    def dropBones(self, bones):
+        #check if the current time is a beat
+        if pygame.time.get_ticks%self.FPB:
+            #make the beat number go up one
+            self.halfBeatNum+=1
+            if self.halfBeatNum==9:
+                self.halfBeatNum=1
+                self.barNum+=1
+
+
+
+
+                
+
+        
+
+
 
