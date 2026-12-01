@@ -111,37 +111,43 @@ class Music:
         self.noteNums=[]
         self.noteOrder=[]
         for sound in self.music:
-            self.barNums.append(sound[:sound.find("-")])
-            self.noteNums.append(sound[sound.find("-")+1:sound.find(" ")])
+            self.barNums.append(int(sound[:sound.find("-")]))
+            self.noteNums.append(int(sound[sound.find("-")+1:sound.find(" ")]))
             sound=sound[sound.find(" ")+1:]
             self.noteOrder.append(sound)
         
 
 
-
+        #time stuff
         self.time=pygame.time.get_ticks()
-        self.currentBarNum=0
+        self.currentBarNum=1
         self.halfBeatNum=1
         self.foundBone=False
         self.notePosition=0
 
+        #bones
+        self.bones=[]
+
         #go from frames per s to frames per half beat
         self.FPB=const.FPS*60/(self.tempo*2)
+        self.FPB=int(round(self.FPB))
         print(self.FPB)
 
 
         #make the keys for that song:
         self.makeKeys()
 
-    def whenToDrop(self, bones):
+    def whenToDrop(self):
         #check if the current time is a beat
-        if pygame.time.get_ticks%self.FPB:
+        currentTime=pygame.time.get_ticks()
+        if (currentTime//const.FPS)%self.FPB==0:
             #see if any notes are played on that beat
             for i, barNum in enumerate(self.barNums):
                 #find where this is
                 if barNum==self.currentBarNum:
                     if self.noteNums[i]==self.halfBeatNum:
-                        self.dropTheBone(bones, i)
+                        print(self.noteOrder[i])
+                       # self.dropTheBone(self.bones, i)
                     
 
             #make the beat number go up one

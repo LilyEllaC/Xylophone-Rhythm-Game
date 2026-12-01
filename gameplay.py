@@ -3,8 +3,8 @@ import utilities as util
 import setUp
 import gameVariables as g
 
-
-g.var.xyloKeys=setUp.makeMusic().xyloKeys
+g.var.music=setUp.makeMusic()
+g.var.xyloKeys=g.var.music.xyloKeys
 
 
 def runGame():
@@ -15,3 +15,6 @@ def runGame():
     #drawing the keys
     for key in g.var.xyloKeys:
         key.draw()
+
+    #time counting
+    g.var.music.whenToDrop()
