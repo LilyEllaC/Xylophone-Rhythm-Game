@@ -2,6 +2,7 @@ import pygame
 import constants as const
 import utilities as util
 
+# pylint: disable=no-member
 
 
 
@@ -87,10 +88,9 @@ class Bone:
         self.rect.y=self.y
         self.rect.x=self.x
 
-        
-class DropBone:
-    def __init__(self, music, tempo):
-        self.music
+    def dropBone(self, location):
+        self.moving=True
+        self.x=location
 
 class Music:
     def __init__ (self, musicFile):
@@ -102,28 +102,91 @@ class Music:
             for line in file:
                 self.music.append(line.strip())
 
-        self.tempo=self.music[0]
+        self.tempo=int(self.music[0])
         self.notes=self.music[1]
         self.music=self.music[3:]
 
+        #seperating the music into bar number, note number, and note
+        self.barNums=[]
+        self.noteNums=[]
+        self.noteOrder=[]
+        for sound in self.music:
+            self.barNums.append(sound[:sound.find("-")])
+            self.noteNums.append(sound[sound.find("-")+1:sound.find(" ")])
+            sound=sound[sound.find(" ")+1:]
+            self.noteOrder.append(sound)
+        
+
+
+
         self.time=pygame.time.get_ticks()
-        self.barNum=0
+        self.currentBarNum=0
         self.halfBeatNum=1
+        self.foundBone=False
+        self.notePosition=0
 
         #go from frames per s to frames per half beat
         self.FPB=const.FPS*60/(self.tempo*2)
         print(self.FPB)
 
-    def dropBones(self, bones):
+
+        #make the keys for that song:
+        self.makeKeys()
+
+    def whenToDrop(self, bones):
         #check if the current time is a beat
         if pygame.time.get_ticks%self.FPB:
+            #see if any notes are played on that beat
+            for i, barNum in enumerate(self.barNums):
+                #find where this is
+                if barNum==self.currentBarNum:
+                    if self.noteNums[i]==self.halfBeatNum:
+                        self.dropTheBone(bones, i)
+                    
+
             #make the beat number go up one
             self.halfBeatNum+=1
             if self.halfBeatNum==9:
                 self.halfBeatNum=1
-                self.barNum+=1
+                self.currentBarNum+=1
+
+    def dropTheBone(self, bones, i):
+        #see if there are any bones that aren't moving
+        for bone in bones:
+            if not bone.moving and not self.foundBone:
+                #doing stuff to actually drop the bones
+                self.foundBone=True
+                self.notePosition=self.noteNames.index(self.noteOrder[i])
+                bone.dropBone(self.positions[self.notePosition])
 
 
+    def makeKeys(self):
+        self.noteNames=[]
+        while self.notes.find(" ")!=-1:
+            self.noteNames.append(self.notes[:self.notes.find(" ")])
+            self.notes=self.notes[self.notes.find(" ")+1:]
+            print(self.notes, self.noteNames)
+        self.noteNames.append(self.notes)
+        print("number of notes: ", len(self.noteNames))
+        print(self.noteNames)
+        
+        numKeys=len(self.noteNames)
+        keys=[pygame.K_1, pygame.K_2, pygame.K_3, pygame.K_4, pygame.K_5, pygame.K_6, pygame.K_7, pygame.K_8, pygame.K_9]
+        spacing=(const.WIDTH-const.WIDTH//(2*numKeys))//numKeys
+        width=spacing*3//4
+        self.xyloKeys=[]
+
+        #saving the positions 
+        self.positions=[]
+    
+        for i in range (0,numKeys):
+            self.positions.append(i*spacing+width//2)
+            self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width))
+    
+
+
+
+        
 
 
                 

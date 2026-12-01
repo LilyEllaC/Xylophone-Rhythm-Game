@@ -8,7 +8,7 @@ WIDTH, HEIGHT = 900, 600
 FPS = 30
 FPS_SCALING = 30 / FPS
 CLOCK = pygame.time.Clock()
-WINDOW_CAPTION = "Hidden Words Square"
+WINDOW_CAPTION = "Rhythm Game"
 SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption(WINDOW_CAPTION)
 
