@@ -68,6 +68,9 @@ class Bone:
         self.width=width
         self.height=width/3
 
+        self.notePosition=0
+        
+
         #moving stuff
         self.moving=False
 
@@ -127,6 +130,8 @@ class Music:
 
         #bones
         self.bones=[]
+        self.boneWidth=100
+        self.boneSpeed=5
 
         #go from frames per s to frames per half beat
         self.FPB=const.FPS*60/(self.tempo*2)
@@ -138,6 +143,9 @@ class Music:
         self.makeKeys()
 
     def whenToDrop(self):
+        #drawing the bones
+        for bone in self.bones:
+            bone.draw()
         #check if the current time is a beat
         currentTime=pygame.time.get_ticks()
         if (currentTime//const.FPS)%self.FPB==0:
@@ -147,7 +155,7 @@ class Music:
                 if barNum==self.currentBarNum:
                     if self.noteNums[i]==self.halfBeatNum:
                         print(self.noteOrder[i])
-                       # self.dropTheBone(self.bones, i)
+                        self.dropTheBone(self.bones, i)
                     
 
             #make the beat number go up one
@@ -161,9 +169,16 @@ class Music:
         for bone in bones:
             if not bone.moving and not self.foundBone:
                 #doing stuff to actually drop the bones
+                print("found bone")
                 self.foundBone=True
                 self.notePosition=self.noteNames.index(self.noteOrder[i])
                 bone.dropBone(self.positions[self.notePosition])
+        if not self.foundBone:
+            bone=Bone(0, -100, self.boneSpeed, self.boneWidth)
+            self.notePosition=self.noteNames.index(self.noteOrder[i])
+            bone.dropBone(self.positions[self.notePosition])
+            self.bones.append(bone)
+        self.foundBone=False
 
 
     def makeKeys(self):
