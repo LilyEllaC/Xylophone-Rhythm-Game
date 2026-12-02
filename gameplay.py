@@ -18,3 +18,4 @@ def runGame():
 
     #time counting
     g.var.music.whenToDrop()
+    g.var.music.boneStuff()

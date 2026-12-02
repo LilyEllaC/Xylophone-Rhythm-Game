@@ -1,3 +1,4 @@
+import math
 import pygame
 import constants as const
 import utilities as util
@@ -53,7 +54,7 @@ class XyloKeys:
         if key[self.key]:
             self.colour=self.colour2
             self.pawY=self.y
-            self.keyHitTime=pygame.time.get_ticks()/1000
+            self.keyHitTime=pygame.time.get_ticks()
         else:
             self.colour=self.colour1
             self.pawY=self.y+self.height
@@ -73,6 +74,9 @@ class Bone:
 
         #moving stuff
         self.moving=False
+        self.hitTime=0
+        self.relatedKey=None
+        self.notCollided=True
 
         #appearance
         image=pygame.image.load("bone.svg")
@@ -94,31 +98,28 @@ class Bone:
     def dropBone(self, location):
         self.moving=True
         self.x=location
+        self.rect.x=self.x
+        self.rect.y=self.y
+
+    def adjust(self, score):
+        self.moving=False
+        self.y=-100
+        self.notCollided=True
+
 
 class Music:
     def __init__ (self, musicFile):
 
-        self.music=[]
-        
-        #get the info from the file
-        with open(musicFile, "r", encoding="utf-8") as file:
-            for line in file:
-                self.music.append(line.strip())
-
-        self.tempo=int(self.music[0])
-        self.notes=self.music[1]
-        self.music=self.music[3:]
-
-        #seperating the music into bar number, note number, and note
+        self.musicFile=musicFile
         self.barNums=[]
         self.noteNums=[]
         self.noteOrder=[]
-        for sound in self.music:
-            self.barNums.append(int(sound[:sound.find("-")]))
-            self.noteNums.append(int(sound[sound.find("-")+1:sound.find(" ")]))
-            sound=sound[sound.find(" ")+1:]
-            self.noteOrder.append(sound)
-        
+
+        self.tempo=None
+        self.notes=None
+        self.music=None
+
+        self.getMusic()
 
 
         #time stuff
@@ -127,6 +128,10 @@ class Music:
         self.halfBeatNum=1
         self.foundBone=False
         self.notePosition=0
+
+        #score!
+        self.score=0
+
 
         #bones
         self.bones=[]
@@ -138,14 +143,7 @@ class Music:
         self.FPB=int(round(self.FPB))
         print(self.FPB)
 
-
-        #make the keys for that song:
-        self.makeKeys()
-
     def whenToDrop(self):
-        #drawing the bones
-        for bone in self.bones:
-            bone.draw()
         #check if the current time is a beat
         currentTime=pygame.time.get_ticks()
         if (currentTime//const.FPS)%self.FPB==0:
@@ -177,9 +175,66 @@ class Music:
             bone=Bone(0, -100, self.boneSpeed, self.boneWidth)
             self.notePosition=self.noteNames.index(self.noteOrder[i])
             bone.dropBone(self.positions[self.notePosition])
+            bone.relatedKey=self.xyloKeys[self.notePosition]
             self.bones.append(bone)
         self.foundBone=False
 
+    def boneStuff(self):
+
+        util.toScreen("Score: "+str(round(self.score)), const.FONT30, const.BLACK, const.WIDTH-100, 100)
+
+        #checking on all of the bones
+        for bone in self.bones:
+            #drawing
+            bone.draw()
+
+    
+            #checking if they hit
+            if bone.rect.colliderect(bone.relatedKey.rect) and bone.notCollided:
+                bone.hitTime=pygame.time.get_ticks()
+                bone.notCollided=False
+                #checking if the times are close
+                timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
+                if timeDifference<200:
+                    print("fast")
+                    thisScore=(200-timeDifference)/100
+                    self.score+=thisScore
+                    bone.adjust(thisScore)
+
+            elif bone.rect.colliderect(bone.relatedKey.rect):
+                timeDifference=bone.relatedKey.keyHitTime-bone.hitTime
+
+                if timeDifference<200 and timeDifference>0:
+                    print("slow")
+                    thisScore=(200-timeDifference)/100
+                    self.score+=thisScore
+                    bone.adjust(thisScore)
+            elif pygame.time.get_ticks()-bone.hitTime>200 and not bone.notCollided:
+                print("really slow")
+                bone.adjust(200)
+                    
+
+    def getMusic(self):
+        self.music=[]
+        
+        #get the info from the file
+        with open(self.musicFile, "r", encoding="utf-8") as file:
+            for line in file:
+                self.music.append(line.strip())
+
+        self.tempo=int(self.music[0])
+        self.notes=self.music[1]
+        self.music=self.music[3:]
+
+        #seperating the music into bar number, note number, and note
+        for sound in self.music:
+            self.barNums.append(int(sound[:sound.find("-")]))
+            self.noteNums.append(int(sound[sound.find("-")+1:sound.find(" ")]))
+            sound=sound[sound.find(" ")+1:]
+            self.noteOrder.append(sound)
+
+        #make the keys for that song:
+        self.makeKeys()
 
     def makeKeys(self):
         self.noteNames=[]
