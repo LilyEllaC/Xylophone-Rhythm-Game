@@ -67,13 +67,14 @@ class XyloKeys:
 
 
 class Bone:
-    def __init__(self, xPos, yPos, speed, width):
+    def __init__(self, xPos, yPos, speed, width, time):
         #variables
         self.x=xPos
         self.y=yPos
         self.speed=speed
         self.width=width
         self.height=width/2
+        self.timeToFall=time
 
         self.notePosition=0
         
@@ -95,18 +96,18 @@ class Bone:
         self.rect=self.image.get_rect()
         
 
-    def draw(self):
+    def draw(self, time):
         const.SCREEN.blit(self.image, (self.x, self.y))
         #hitbox
         #pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
 
 
         if self.moving:
-            self.move()
+            self.move(time)
 
-    def move(self):
+    def move(self, time):
         #moving 495 pixels in 3 seconds
-        self.y+=self.speed
+        self.y+=self.speed*time
         self.rect.y=self.y
         self.rect.x=self.x
 
@@ -116,7 +117,7 @@ class Bone:
         self.rect.x=self.x
         self.rect.y=self.y
         self.dropTime=pygame.time.get_ticks()
-        self.predictedLandTime=self.dropTime+3000
+        self.predictedLandTime=self.dropTime+self.timeToFall
 
     def adjust(self, score):
         self.moving=False
@@ -142,8 +143,11 @@ class Music:
 
         #time stuff
         self.time=pygame.time.get_ticks()
+        self.previousTime=0
         self.currentBarNum=1
         self.halfBeatNum=1
+        self.quarter=0
+
         self.foundBone=False
         self.notePosition=0
 
@@ -154,17 +158,37 @@ class Music:
         #bones
         self.bones=[]
         self.boneWidth=100
-        self.boneSpeed=5
+        self.boneDistance=500 #pixels
+        self.boneTime=3000 #milliseconds
+        self.boneSpeed=self.boneDistance/self.boneTime
 
         #go from frames per s to frames per half beat
-        self.FPB=const.FPS*60/(self.tempo*2)
-        self.FPB=int(round(self.FPB))
-        print(self.FPB)
+        #1/ beat/m
+        #=m/beat*60s/m*1000ms/s
+
+        print("tempo: "+str(self.tempo))
+        beatsPerSecond=self.tempo/60
+        print("beats per second: "+str(beatsPerSecond))
+        eighthPerSec=beatsPerSecond*2
+        print("eighths per second: "+str(eighthPerSec))
+        secPerEighth=1/eighthPerSec
+        print("seconds per eighth note: "+str(secPerEighth))
+        msPerEighth=secPerEighth*1000
+        print("milliseconds per eighth: "+str(msPerEighth))
+
+        self.msPerHalfBeat=60000/(2*self.tempo)
+        self.msPerHalfBeat=int(round(self.msPerHalfBeat))
+        print("ms per half beat"+str(self.msPerHalfBeat))
+        #finding the number of milliseconds a quarter beat is
+        self.quarter=(1/self.tempo)*60000/4
+        print("quarter beat in ms: "+str(self.quarter))
 
     def whenToDrop(self):
         #check if the current time is a beat
-        currentTime=pygame.time.get_ticks()
-        if (currentTime//const.FPS)%self.FPB==0:
+        self.previousTime=self.time
+        self.time=pygame.time.get_ticks()
+        if (self.time)%self.msPerHalfBeat<40:
+            print("time: "+str(self.time)+"   msPerHalfBeat: "+str(self.msPerHalfBeat)+"   division: "+str(self.time/self.msPerHalfBeat))
             #see if any notes are played on that beat
             for i, barNum in enumerate(self.barNums):
                 #find where this is
@@ -179,6 +203,7 @@ class Music:
             if self.halfBeatNum==9:
                 self.halfBeatNum=1
                 self.currentBarNum+=1
+        
 
     def dropTheBone(self, bones, i):
         #see if there are any bones that aren't moving
@@ -190,7 +215,7 @@ class Music:
                 bone.dropBone(self.positions[self.notePosition])
                 break
         if not self.foundBone:
-            bone=Bone(0, -100, self.boneSpeed, self.boneWidth)
+            bone=Bone(0, -100, self.boneSpeed, self.boneWidth, self.boneTime)
             self.notePosition=self.noteNames.index(self.noteOrder[i])
             bone.dropBone(self.positions[self.notePosition])
             bone.relatedKey=self.xyloKeys[self.notePosition]
@@ -203,8 +228,18 @@ class Music:
 
         #checking on all of the bones
         for bone in self.bones:
+
+            #calculating movement speed
+            timeDifference=self.time-self.previousTime
+            self.boneDistance=500 #pixels
+            self.boneTime=3000 #milliseconds
+            self.boneSpeed=self.boneDistance/self.boneTime #pixels/millisecond
+            
+
             #drawing
-            bone.draw()
+            bone.draw(timeDifference)
+
+
 
     
             #checking if they hit
@@ -214,18 +249,18 @@ class Music:
                 bone.image=bone.imageGlowing
                 #checking if the times are close
                 timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
-                if timeDifference<200:
+                if timeDifference<self.quarter:
                     #print("fast")
-                    thisScore=(200-timeDifference)/100
+                    thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
 
             elif bone.y>bone.relatedKey.y-bone.height and bone.y<bone.relatedKey.y-bone.height*3:
                 timeDifference=bone.relatedKey.keyHitTime-bone.hitTime
 
-                if timeDifference<200 and timeDifference>0:
+                if timeDifference<self.quarter and timeDifference>0:
                     #print("slow")
-                    thisScore=(200-timeDifference)/100
+                    thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
             elif bone.y>bone.relatedKey.y+bone.height*2:
@@ -252,6 +287,8 @@ class Music:
             self.noteNums.append(int(sound[sound.find("-")+1:sound.find(" ")]))
             sound=sound[sound.find(" ")+1:]
             self.noteOrder.append(sound)
+        
+        
 
         #make the keys for that song:
         self.makeKeys()
