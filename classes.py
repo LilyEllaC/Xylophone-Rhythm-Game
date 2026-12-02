@@ -1,15 +1,20 @@
 import random
+import numpy as np
 import pygame
 import constants as const
 import utilities as util
 
 # pylint: disable=no-member
 
+#part of the sound AI CODE
+# 1. Initialize the mixer (44.1 kHz, 16-bit signed, mono)
+sample_rate = 44100
+pygame.mixer.init(frequency=sample_rate, size=-16, channels=1)
 
 
 # xylophone keys
 class XyloKeys:
-    def __init__(self, note, noteNum, noteKey, colour1, colour2, xPos, width):
+    def __init__(self, note, noteNum, noteKey, colour1, colour2, xPos, width, frequency):
         #assigning inside variables to incoming variables
         self.note=note
         self.noteNum=noteNum
@@ -18,6 +23,7 @@ class XyloKeys:
         self.colour2=colour2
         self.x=xPos
         self.width = width
+        self.frequency=frequency
 
         #variables that are constant for all keys
         self.colour=self.colour1
@@ -138,8 +144,13 @@ class Music:
         self.notes=None
         self.music=None
 
+        #key stuff
+        self.noteNames=[]
+        self.xyloKeys=[]
+        self.positions=[]
+        self.noteFrequencies=[]
         self.getMusic()
-
+        
 
         #time stuff
         self.time=pygame.time.get_ticks()
@@ -204,7 +215,6 @@ class Music:
                 self.halfBeatNum=1
                 self.currentBarNum+=1
         
-
     def dropTheBone(self, bones, i):
         #see if there are any bones that aren't moving
         for bone in bones:
@@ -251,6 +261,7 @@ class Music:
                 timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
                 if timeDifference<self.quarter:
                     #print("fast")
+                    self.playPitch(bone.relatedKey.frequency, 0.2, 0.5)
                     thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
@@ -260,6 +271,7 @@ class Music:
 
                 if timeDifference<self.quarter and timeDifference>0:
                     #print("slow")
+                    self.playPitch(bone.relatedKey.frequency, 0.2, 0.5)
                     thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
@@ -268,7 +280,6 @@ class Music:
                 bone.adjust(200)
             #error checking
                     
-
     def getMusic(self):
         self.music=[]
         
@@ -294,7 +305,6 @@ class Music:
         self.makeKeys()
 
     def makeKeys(self):
-        self.noteNames=[]
         while self.notes.find(" ")!=-1:
             self.noteNames.append(self.notes[:self.notes.find(" ")])
             self.notes=self.notes[self.notes.find(" ")+1:]
@@ -307,24 +317,29 @@ class Music:
         keys=[pygame.K_1, pygame.K_2, pygame.K_3, pygame.K_4, pygame.K_5, pygame.K_6, pygame.K_7, pygame.K_8, pygame.K_9]
         spacing=(const.WIDTH-const.WIDTH//(2*numKeys))//numKeys
         width=spacing*3//4
-        self.xyloKeys=[]
 
-        #saving the positions 
-        self.positions=[]
-    
+        #hard coded in for now
+        self.noteFrequencies=[261.63, 293.66, 349.23, 392.00, 440.00, 523.25, 587.33]
+
+
+        #saving the positions     
         for i in range (0,numKeys):
             self.positions.append(i*spacing+width//2)
-            self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width))
+            self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteFrequencies[i]))
     
+    #AI CODE UNTIL I RECORD THE SOUNDS
+    def playPitch(self, frequency, duration_sec=1.0, volume=0.5):
+        # Generate time points
+        t = np.linspace(0, duration_sec, int(sample_rate * duration_sec), endpoint=False)
 
+        # Generate a sine wave and scale to 16-bit integer range
+        wave = np.sin(2 * np.pi * frequency * t)
+        audio = (wave * volume * 32767).astype(np.int16)
+        audio=np.column_stack((audio, audio))
 
+        # Convert array to a Pygame Sound and play it
+        sound = pygame.sndarray.make_sound(audio)
+        sound.play()
 
-        
-
-
-                
-
-        
-
-
-
+        # Keep script alive while the sound plays
+        pygame.time.wait(int(duration_sec * 1000))  

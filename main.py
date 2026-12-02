@@ -12,7 +12,6 @@ running=True
 gameState="game"
 
 
-
 async def main():
     global running, gameState
 
