@@ -1,4 +1,4 @@
-import math
+import random
 import pygame
 import constants as const
 import utilities as util
@@ -24,6 +24,7 @@ class XyloKeys:
         self.height = 120
         self.y=const.HEIGHT-(self.height+55)
         self.keyHitTime=-100
+        self.keyHit=False
 
         #actual rectangle shape
         self.rect=pygame.Rect(self.x, self.y, self.width, self.height)
@@ -51,11 +52,16 @@ class XyloKeys:
 
     def hitKey(self):
         key=pygame.key.get_pressed()
-        if key[self.key]:
+        #self.keyHitTime=pygame.time.get_ticks()
+
+        if key[self.key] or random.randint(0,5)==10:
+            if not self.keyHit:
+                self.keyHitTime=pygame.time.get_ticks()
+            self.keyHit=True
             self.colour=self.colour2
             self.pawY=self.y
-            self.keyHitTime=pygame.time.get_ticks()
         else:
+            self.keyHit=False
             self.colour=self.colour1
             self.pawY=self.y+self.height
 
@@ -67,30 +73,39 @@ class Bone:
         self.y=yPos
         self.speed=speed
         self.width=width
-        self.height=width/3
+        self.height=width/2
 
         self.notePosition=0
         
 
         #moving stuff
         self.moving=False
+        self.dropTime=0
+        self.predictedLandTime=0
         self.hitTime=0
         self.relatedKey=None
         self.notCollided=True
 
         #appearance
-        image=pygame.image.load("bone.svg")
-        self.image=pygame.transform.scale(image, (self.width, self.height))
+        image=pygame.image.load("bonePlain.svg")
+        self.imagePlain=pygame.transform.scale(image, (self.width, self.height))
+        image=pygame.image.load("boneGlowing.svg")
+        self.imageGlowing=pygame.transform.scale(image, (self.width, self.height))
+        self.image=self.imagePlain
         self.rect=self.image.get_rect()
         
 
     def draw(self):
         const.SCREEN.blit(self.image, (self.x, self.y))
+        #hitbox
+        #pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
+
 
         if self.moving:
             self.move()
 
     def move(self):
+        #moving 495 pixels in 3 seconds
         self.y+=self.speed
         self.rect.y=self.y
         self.rect.x=self.x
@@ -100,11 +115,14 @@ class Bone:
         self.x=location
         self.rect.x=self.x
         self.rect.y=self.y
+        self.dropTime=pygame.time.get_ticks()
+        self.predictedLandTime=self.dropTime+3000
 
     def adjust(self, score):
         self.moving=False
         self.y=-100
         self.notCollided=True
+        self.image=self.imagePlain
 
 
 class Music:
@@ -167,10 +185,10 @@ class Music:
         for bone in bones:
             if not bone.moving and not self.foundBone:
                 #doing stuff to actually drop the bones
-                print("found bone")
                 self.foundBone=True
                 self.notePosition=self.noteNames.index(self.noteOrder[i])
                 bone.dropBone(self.positions[self.notePosition])
+                break
         if not self.foundBone:
             bone=Bone(0, -100, self.boneSpeed, self.boneWidth)
             self.notePosition=self.noteNames.index(self.noteOrder[i])
@@ -190,28 +208,30 @@ class Music:
 
     
             #checking if they hit
-            if bone.rect.colliderect(bone.relatedKey.rect) and bone.notCollided:
+            if bone.y>bone.relatedKey.y-bone.height and bone.notCollided:
                 bone.hitTime=pygame.time.get_ticks()
                 bone.notCollided=False
+                bone.image=bone.imageGlowing
                 #checking if the times are close
                 timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
                 if timeDifference<200:
-                    print("fast")
+                    #print("fast")
                     thisScore=(200-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
 
-            elif bone.rect.colliderect(bone.relatedKey.rect):
+            elif bone.y>bone.relatedKey.y-bone.height and bone.y<bone.relatedKey.y-bone.height*3:
                 timeDifference=bone.relatedKey.keyHitTime-bone.hitTime
 
                 if timeDifference<200 and timeDifference>0:
-                    print("slow")
+                    #print("slow")
                     thisScore=(200-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
-            elif pygame.time.get_ticks()-bone.hitTime>200 and not bone.notCollided:
-                print("really slow")
+            elif bone.y>bone.relatedKey.y+bone.height*2:
+                #print("really slow")
                 bone.adjust(200)
+            #error checking
                     
 
     def getMusic(self):
