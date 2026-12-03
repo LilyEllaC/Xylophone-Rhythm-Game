@@ -1,20 +1,17 @@
 import random
-import numpy as np
 import pygame
 import constants as const
 import utilities as util
 
 # pylint: disable=no-member
 
-#part of the sound AI CODE
-# 1. Initialize the mixer (44.1 kHz, 16-bit signed, mono)
-sample_rate = 44100
-pygame.mixer.init(frequency=sample_rate, size=-16, channels=1)
+#initiallizing the sound thing for pygame
+pygame.mixer.init()
 
 
 # xylophone keys
 class XyloKeys:
-    def __init__(self, note, noteNum, noteKey, colour1, colour2, xPos, width, frequency):
+    def __init__(self, note, noteNum, noteKey, colour1, colour2, xPos, width, soundFile):
         #assigning inside variables to incoming variables
         self.note=note
         self.noteNum=noteNum
@@ -23,7 +20,7 @@ class XyloKeys:
         self.colour2=colour2
         self.x=xPos
         self.width = width
-        self.frequency=frequency
+        self.noise=soundFile
 
         #variables that are constant for all keys
         self.colour=self.colour1
@@ -152,7 +149,7 @@ class Music:
         self.noteNames=[]
         self.xyloKeys=[]
         self.positions=[]
-        self.noteFrequencies=[]
+        self.noteNoises=[]
         self.getMusic()
         
 
@@ -192,6 +189,8 @@ class Music:
         self.quarter=(1/self.tempo)*60000/4
         #print("quarter beat in ms: "+str(self.quarter))
 
+
+
     def whenToDrop(self):
         #check if the current time is a beat
         self.previousTime=self.time
@@ -226,6 +225,7 @@ class Music:
                 #doing stuff to actually drop the bones
                 self.foundBone=True
                 self.notePosition=self.noteNames.index(self.noteOrder[i])
+                bone.relatedKey=self.xyloKeys[self.notePosition]
                 bone.dropBone(self.positions[self.notePosition])
                 break
         if not self.foundBone:
@@ -259,17 +259,17 @@ class Music:
                 bone.image=bone.imageGlowing
                 #checking if the times are close
                 timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
-                print("time: "+str(timeDifference)+"   quarter length: "+str(self.quarter))
+            
+            #    print("time: "+str(timeDifference)+"   quarter length: "+str(self.quarter))
                 if timeDifference<self.quarter:
                     print("fast")
-                    self.playPitch(bone.relatedKey.frequency, 0.2, 0.5)
-                    #print("frequency: "+str(bone.relatedKey.frequency)+"   note: "+str(bone.relatedKey.note))
+                    pygame.mixer.Sound(bone.relatedKey.noise).play()
                     thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
             #check for too slow
             else:
-                print("time: "+str(pygame.time.get_ticks())+"   time-bone time: "+str(pygame.time.get_ticks()-bone.hitTime)+"    quarter: "+str(self.quarter))
+      #          print("time: "+str(pygame.time.get_ticks())+"   time-bone time: "+str(pygame.time.get_ticks()-bone.hitTime)+"    quarter: "+str(self.quarter))
                 if pygame.time.get_ticks()-bone.hitTime>self.quarter and not bone.notCollided:
                     bone.image=bone.imagePlain
                     bone.adjust(200)
@@ -278,7 +278,7 @@ class Music:
                 timeDifference=bone.relatedKey.keyHitTime-bone.hitTime
                 if timeDifference<self.quarter and timeDifference>0:
                     #print("slow")
-                    self.playPitch(bone.relatedKey.frequency, 0.2, 0.5)
+                    pygame.mixer.Sound(bone.relatedKey.noise).play()
                     thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
@@ -320,34 +320,21 @@ class Music:
         self.noteNames.append(self.notes)
         print("number of notes: ", len(self.noteNames))
         print(self.noteNames)
-        
+
+        #getting all of the sound effects
+        for note in self.noteNames:
+            self.noteNoises.append(const.xyloNoisesList[const.soundEffectOrder.index(note)])
+
+
         numKeys=len(self.noteNames)
         keys=[pygame.K_1, pygame.K_2, pygame.K_3, pygame.K_4, pygame.K_5, pygame.K_6, pygame.K_7, pygame.K_8, pygame.K_9]
         spacing=(const.WIDTH-const.WIDTH//(2*numKeys))//numKeys
         width=spacing*3//4
 
-        #hard coded in for now
-        self.noteFrequencies=[261.63, 293.66, 349.23, 392.00, 440.00, 523.25, 587.33]
-
+    
 
         #saving the positions     
         for i in range (0,numKeys):
             self.positions.append(i*spacing+width//2)
-            self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteFrequencies[i]))
+            self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteNoises[i]))
     
-    #AI CODE UNTIL I RECORD THE SOUNDS
-    def playPitch(self, frequency, duration_sec=1.0, volume=0.5):
-        # Generate time points
-        t = np.linspace(0, duration_sec, int(sample_rate * duration_sec), endpoint=False)
-
-        # Generate a sine wave and scale to 16-bit integer range
-        wave = np.sin(2 * np.pi * frequency * t)
-        audio = (wave * volume * 32767).astype(np.int16)
-        audio=np.column_stack((audio, audio))
-
-        # Convert array to a Pygame Sound and play it
-        sound = pygame.sndarray.make_sound(audio)
-        sound.play()
-
-        # Keep script alive while the sound plays
-        pygame.time.wait(int(duration_sec * 1000))  

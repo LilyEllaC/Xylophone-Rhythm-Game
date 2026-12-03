@@ -13,7 +13,7 @@ notes=["Bb", "C", "D", "Eb", "F", "G", "A", "Bb", "C"]
 
 #creating the xylophone keys
 def makeMusic():
-    music=classes.Music("moves_like_jagger_music.txt")
+    music=classes.Music("jingle_bells.txt")
     return music
     
     
