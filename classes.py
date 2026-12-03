@@ -60,7 +60,7 @@ class XyloKeys:
         key=pygame.key.get_pressed()
         #self.keyHitTime=pygame.time.get_ticks()
 
-        if key[self.key] or random.randint(0,5)==10:
+        if key[self.key] or random.randint(0,0)==5:
             if not self.keyHit:
                 self.keyHitTime=pygame.time.get_ticks()
             self.keyHit=True
@@ -116,6 +116,10 @@ class Bone:
         self.y+=self.speed*time
         self.rect.y=self.y
         self.rect.x=self.x
+        
+        if self.speed<0.2:
+            print(self.speed)
+            
 
     def dropBone(self, location):
         self.moving=True
@@ -170,36 +174,36 @@ class Music:
         self.bones=[]
         self.boneWidth=100
         self.boneDistance=500 #pixels
-        self.boneTime=3000 #milliseconds
+        self.boneTime=2000 #milliseconds
         self.boneSpeed=self.boneDistance/self.boneTime
 
         #go from frames per s to frames per half beat
-        #1/ beat/m
-        #=m/beat*60s/m*1000ms/s
 
-        print("tempo: "+str(self.tempo))
-        beatsPerSecond=self.tempo/60
-        print("beats per second: "+str(beatsPerSecond))
-        eighthPerSec=beatsPerSecond*2
-        print("eighths per second: "+str(eighthPerSec))
-        secPerEighth=1/eighthPerSec
-        print("seconds per eighth note: "+str(secPerEighth))
-        msPerEighth=secPerEighth*1000
-        print("milliseconds per eighth: "+str(msPerEighth))
+        # slowing down the tempo
+        self.tempo/=2
 
+        self.framesPerHalfBeat=int(const.FPS/((self.tempo/60)*2))
+        #print("frames per 1/2 beats"+str(self.framesPerHalfBeat))
+        self.frameNum=0
         self.msPerHalfBeat=60000/(2*self.tempo)
         self.msPerHalfBeat=int(round(self.msPerHalfBeat))
-        print("ms per half beat"+str(self.msPerHalfBeat))
+        #print("ms per half beat"+str(self.msPerHalfBeat))
         #finding the number of milliseconds a quarter beat is
         self.quarter=(1/self.tempo)*60000/4
-        print("quarter beat in ms: "+str(self.quarter))
+        #print("quarter beat in ms: "+str(self.quarter))
 
     def whenToDrop(self):
         #check if the current time is a beat
         self.previousTime=self.time
         self.time=pygame.time.get_ticks()
-        if (self.time)%self.msPerHalfBeat<40:
-            print("time: "+str(self.time)+"   msPerHalfBeat: "+str(self.msPerHalfBeat)+"   division: "+str(self.time/self.msPerHalfBeat))
+        #(self.time)%self.msPerHalfBeat<40 isn't working cause it is hitting the right time on the inbetween numbers
+        #dealing with the release time in frames
+        self.frameNum+=1
+        if int(const.CLOCK.get_fps()/((self.tempo/60)*2))!=0: #it is at the start apparently
+            self.framesPerHalfBeat=int(const.CLOCK.get_fps()/((self.tempo/60)*2))
+        #check if it is a frame where stuff is happening
+        if self.frameNum%self.framesPerHalfBeat==0:
+            #print("time: "+str(self.time)+"   msPerHalfBeat: "+str(self.msPerHalfBeat)+"   division: "+str(self.time/self.msPerHalfBeat))
             #see if any notes are played on that beat
             for i, barNum in enumerate(self.barNums):
                 #find where this is
@@ -241,15 +245,11 @@ class Music:
 
             #calculating movement speed
             timeDifference=self.time-self.previousTime
-            self.boneDistance=500 #pixels
-            self.boneTime=3000 #milliseconds
-            self.boneSpeed=self.boneDistance/self.boneTime #pixels/millisecond
+            
             
 
             #drawing
             bone.draw(timeDifference)
-
-
 
     
             #checking if they hit
@@ -259,22 +259,30 @@ class Music:
                 bone.image=bone.imageGlowing
                 #checking if the times are close
                 timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
+                print("time: "+str(timeDifference)+"   quarter length: "+str(self.quarter))
                 if timeDifference<self.quarter:
-                    #print("fast")
+                    print("fast")
                     self.playPitch(bone.relatedKey.frequency, 0.2, 0.5)
+                    #print("frequency: "+str(bone.relatedKey.frequency)+"   note: "+str(bone.relatedKey.note))
                     thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
-
-            elif bone.y>bone.relatedKey.y-bone.height and bone.y<bone.relatedKey.y-bone.height*3:
+            #check for too slow
+            else:
+                print("time: "+str(pygame.time.get_ticks())+"   time-bone time: "+str(pygame.time.get_ticks()-bone.hitTime)+"    quarter: "+str(self.quarter))
+                if pygame.time.get_ticks()-bone.hitTime>self.quarter and not bone.notCollided:
+                    bone.image=bone.imagePlain
+                    bone.adjust(200)
+            #check for slightly slower
+            if bone.y>bone.relatedKey.y-bone.height and bone.y<bone.relatedKey.y+bone.height+2:
                 timeDifference=bone.relatedKey.keyHitTime-bone.hitTime
-
                 if timeDifference<self.quarter and timeDifference>0:
                     #print("slow")
                     self.playPitch(bone.relatedKey.frequency, 0.2, 0.5)
                     thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
                     bone.adjust(thisScore)
+            #just in case something is weird
             elif bone.y>bone.relatedKey.y+bone.height*2:
                 #print("really slow")
                 bone.adjust(200)
