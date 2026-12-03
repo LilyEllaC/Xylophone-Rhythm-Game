@@ -55,7 +55,7 @@ class XyloKeys:
 
     def hitKey(self):
         key=pygame.key.get_pressed()
-        #self.keyHitTime=pygame.time.get_ticks()
+        self.keyHitTime=pygame.time.get_ticks()
 
         if key[self.key] or random.randint(0,0)==5:
             if not self.keyHit:
@@ -338,3 +338,37 @@ class Music:
             self.positions.append(i*spacing+width//2)
             self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteNoises[i]))
     
+
+class Buttons:
+    def __init__(self, x, y, width, height, colourNorm, colourHovered, text, song):
+        self.x=x
+        self.y=y
+        self.width=width
+        self.height=height
+        self.hoveredOver=False
+        self.colourNorm=colourNorm
+        self.colourHover=colourHovered
+        self.colour=colourNorm
+        self.text=text
+        self.song=song
+        self.rect=(x, y, width, height)
+
+
+
+    def update(self):
+        #checking if te mouse is hovered over it
+        mouseX, mouseY=pygame.mouse.get_pos()
+        if mouseX>self.x and mouseX<self.x+self.width and mouseY>self.y and mouseY<self.y+self.height:
+            self.colour=self.colourHover
+            self.hoveredOver=True
+        else:
+            self.colour=self.colourNorm
+            self.hoveredOver=False
+
+    def draw(self):
+        pygame.draw.rect(const.SCREEN, self.colour, self.rect)
+        pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
+        #words on the button
+        util.toScreen(self.text, const.FONT30, const.BLACK, self.x+self.width//2, self.y+self.height//2)
+        #checking if the mouse is over it
+        self.update()

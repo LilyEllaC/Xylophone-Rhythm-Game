@@ -1,10 +1,7 @@
 import constants as const
 import utilities as util
-import setUp
-import gameVariables as g
+import gameVariables as gVar
 
-g.var.music=setUp.makeMusic()
-g.var.xyloKeys=g.var.music.xyloKeys
 
 
 def runGame():
@@ -13,9 +10,9 @@ def runGame():
 
 
     #drawing the keys
-    for key in g.var.xyloKeys:
+    for key in gVar.xyloKeys:
         key.draw()
 
     #time counting
-    g.var.music.whenToDrop()
-    g.var.music.boneStuff()
+    gVar.music.whenToDrop()
+    gVar.music.boneStuff()

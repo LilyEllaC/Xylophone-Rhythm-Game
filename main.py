@@ -2,6 +2,7 @@ import pygame
 import asyncio
 import constants as const
 import gameplay
+import intro
 
 
 
@@ -9,7 +10,7 @@ import gameplay
 # pylint: disable=no-member
 pygame.init()
 running=True
-gameState="game"
+gameState="intro"
 
 
 async def main():
@@ -21,10 +22,14 @@ async def main():
         for event in pygame.event.get():
             if event.type==pygame.QUIT:
                 running=False
+            if gameState=="intro":
+                gameState=intro.checkPresses(event, gameState)
 
         #playing the game
         if gameState=="game":
             gameplay.runGame()
+        elif gameState=="intro":
+            intro.showTitleScreen()
 
 
         #end of frame stuff
