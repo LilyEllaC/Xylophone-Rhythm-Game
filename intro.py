@@ -15,6 +15,10 @@ def showTitleScreen():
     for button in gVar.buttons:
         button.draw()
 
+    #having xylophone keys to play with
+    for key in gVar.introKeys:
+        key.draw()
+
 def checkPresses(event, gameState):
     if event.type==pygame.MOUSEBUTTONDOWN:
         for button in gVar.buttons:

@@ -11,7 +11,7 @@ pygame.mixer.init()
 
 # xylophone keys
 class XyloKeys:
-    def __init__(self, note, noteNum, noteKey, colour1, colour2, xPos, width, soundFile):
+    def __init__(self, note, noteNum, noteKey, colour1, colour2, xPos, width, soundFile, intro=False):
         #assigning inside variables to incoming variables
         self.note=note
         self.noteNum=noteNum
@@ -21,6 +21,7 @@ class XyloKeys:
         self.x=xPos
         self.width = width
         self.noise=soundFile
+        self.intro=intro
 
         #variables that are constant for all keys
         self.colour=self.colour1
@@ -57,16 +58,20 @@ class XyloKeys:
         key=pygame.key.get_pressed()
         self.keyHitTime=pygame.time.get_ticks()
 
-        if key[self.key] or random.randint(0,0)==5:
+        if key[self.key]:
             if not self.keyHit:
                 self.keyHitTime=pygame.time.get_ticks()
             self.keyHit=True
             self.colour=self.colour2
             self.pawY=self.y
+            if self.intro:
+                pygame.mixer.Sound(self.noise).play()
         else:
             self.keyHit=False
             self.colour=self.colour1
             self.pawY=self.y+self.height
+
+
 
 
 class Bone:
@@ -327,7 +332,6 @@ class Music:
 
 
         numKeys=len(self.noteNames)
-        keys=[pygame.K_1, pygame.K_2, pygame.K_3, pygame.K_4, pygame.K_5, pygame.K_6, pygame.K_7, pygame.K_8, pygame.K_9]
         spacing=(const.WIDTH-const.WIDTH//(2*numKeys))//numKeys
         width=spacing*3//4
 
@@ -336,7 +340,7 @@ class Music:
         #saving the positions     
         for i in range (0,numKeys):
             self.positions.append(i*spacing+width//2)
-            self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteNoises[i]))
+            self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), const.keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteNoises[i]))
     
 
 class Buttons:

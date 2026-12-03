@@ -14,8 +14,9 @@ pygame.display.set_caption(WINDOW_CAPTION)
 
 
 #actual sounds
-xyloNoisesList=["music/lowC.wav", "music/lowD.wav", "music/lowEb.wav", "music/lowEb.wav", "music/lowF.wav", "music/lowG.wav",  "music/lowAb.wav", "music/lowA.wav", "music/lowBb.wav", "music/lowBb.wav", "music/highC.wav", "music/highD.wav", "music/highEb.wav", "music/highF.wav", "music/highF.wav", "music/highF.wav"]
-soundEffectOrder=["C4", "D4", "Eb4", "E5", "F4", "G4", "Ab5", "A5", "Bb5", "B5", "C5", "D5", "Eb5", "F5", "G5", "A6"]
+xyloNoisesList=["music/lowC.wav", "music/lowD.wav", "music/lowEb.wav", "music/lowEb.wav", "music/lowF.wav", "music/lowG.wav",  "music/lowAb.wav", "music/lowA.wav", "music/lowBb.wav", "music/lowBb.wav", "music/highC.wav", "music/highD.wav", "music/highEb.wav", "music/highEb.wav", "music/highF.wav", "music/highF.wav", "music/highF.wav"]
+soundEffectOrder=["C4", "D4", "Eb4", "E4", "F4", "G4", "Ab5", "A5", "Bb5", "B5", "C5", "D5", "Eb5", "E5", "F5", "G5", "A6"]
+keys=[pygame.K_1, pygame.K_2, pygame.K_3, pygame.K_4, pygame.K_5, pygame.K_6, pygame.K_7, pygame.K_8, pygame.K_9]
 
 #background images
 BACKGROUND=pygame.image.load("rainbowBackdrop.svg")
