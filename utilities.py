@@ -1,4 +1,7 @@
+"""Commonly used basic functions such a putting to the screen"""
+
 import constants as const
+# pylint: disable=invalid-name
 
 
 #one line of text to screen

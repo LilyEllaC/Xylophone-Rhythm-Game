@@ -1,9 +1,11 @@
+"""All of the classes that are used in the program"""
 import random
 import pygame
 import constants as const
 import utilities as util
 
 # pylint: disable=no-member
+# pylint: disable=invalid-name
 
 #initiallizing the sound thing for pygame
 pygame.mixer.init()
@@ -42,6 +44,12 @@ class XyloKeys:
         pawImage=pygame.image.load("paw.svg")
         self.paw=pygame.transform.scale(pawImage, (self.pawWidth, self.pawHeight))
 
+        # words that represents the score stuff
+        self.scoreWord="hunh?"
+        self.wordColour=const.PURPLE
+        self.timer=0
+        self.placement=self.x
+
     def draw(self):
         #drawing it to screen with an outline
         pygame.draw.rect(const.SCREEN, self.colour, self.rect)
@@ -51,14 +59,17 @@ class XyloKeys:
         #paw image
         const.SCREEN.blit(self.paw, (self.x, self.pawY))
 
+        #doing the word score thing
+        self.maybeShowWords()
+
         #checking for a key press
         self.hitKey()
 
     def hitKey(self):
         key=pygame.key.get_pressed()
-        self.keyHitTime=pygame.time.get_ticks()
+        #self.keyHitTime=pygame.time.get_ticks()
 
-        if key[self.key]:
+        if key[self.key] or random.randint(0,20)==40:
             if not self.keyHit:
                 self.keyHitTime=pygame.time.get_ticks()
             self.keyHit=True
@@ -71,6 +82,33 @@ class XyloKeys:
             self.colour=self.colour1
             self.pawY=self.y+self.height
 
+    def sayScore(self, score, maxScore):
+        #error checking and creating the variables
+        
+        # random number that happens when you miss
+        if score==-200:
+            self.scoreWord="miss :("
+            self.wordColour=const.RED
+        #the actual options
+        elif score<maxScore/2:
+            self.scoreWord="ok"
+            self.wordColour=const.ORANGE
+        elif score<maxScore*3/4:
+            self.scoreWord="great"
+            self.wordColour=const.YELLOW
+        elif score<maxScore:
+            self.scoreWord="perfect!"
+            self.wordColour=const.GREEN
+        
+        self.timer=0.5
+        self.placement=self.x+self.width/2+random.randint(-25, 25)
+
+        util.toScreen(self.scoreWord, const.FONT30, self.wordColour, self.placement, self.y-30)
+
+    def maybeShowWords(self):
+        if self.timer>0:
+            util.toScreen(self.scoreWord, const.FONT30, self.wordColour, self.placement, self.y-30)
+            self.timer-=1/const.FPS
 
 
 
@@ -131,7 +169,7 @@ class Bone:
         self.dropTime=pygame.time.get_ticks()
         self.predictedLandTime=self.dropTime+self.timeToFall
 
-    def adjust(self, score):
+    def adjust(self):
         self.moving=False
         self.y=-100
         self.notCollided=True
@@ -181,8 +219,6 @@ class Music:
 
         #go from frames per s to frames per half beat
 
-        # slowing down the tempo
-        self.tempo/=2
 
         self.framesPerHalfBeat=int(const.FPS/((self.tempo/60)*2))
         #print("frames per 1/2 beats"+str(self.framesPerHalfBeat))
@@ -223,7 +259,7 @@ class Music:
                 self.halfBeatNum=1
                 self.currentBarNum+=1
         
-    def dropTheBone(self, bones, i):
+    def dropTheBone(self, bones:Bone, i):
         #see if there are any bones that aren't moving
         for bone in bones:
             if not bone.moving and not self.foundBone:
@@ -243,15 +279,13 @@ class Music:
 
     def boneStuff(self):
 
-        util.toScreen("Score: "+str(round(self.score)), const.FONT30, const.BLACK, const.WIDTH-100, 100)
+        util.toScreen("Score: "+str(round(self.score, 3)), const.FONT30, const.BLACK, const.WIDTH-100, 100)
 
         #checking on all of the bones
         for bone in self.bones:
 
             #calculating movement speed
             timeDifference=self.time-self.previousTime
-            
-            
 
             #drawing
             bone.draw(timeDifference)
@@ -265,19 +299,19 @@ class Music:
                 #checking if the times are close
                 timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
             
-            #    print("time: "+str(timeDifference)+"   quarter length: "+str(self.quarter))
                 if timeDifference<self.quarter:
                     print("fast")
                     pygame.mixer.Sound(bone.relatedKey.noise).play()
                     thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
-                    bone.adjust(thisScore)
+                    bone.adjust()
+                    bone.relatedKey.sayScore(thisScore, self.quarter/100)
             #check for too slow
             else:
-      #          print("time: "+str(pygame.time.get_ticks())+"   time-bone time: "+str(pygame.time.get_ticks()-bone.hitTime)+"    quarter: "+str(self.quarter))
                 if pygame.time.get_ticks()-bone.hitTime>self.quarter and not bone.notCollided:
                     bone.image=bone.imagePlain
-                    bone.adjust(200)
+                    bone.adjust()
+                    bone.relatedKey.sayScore(-200, self.quarter/100)
             #check for slightly slower
             if bone.y>bone.relatedKey.y-bone.height and bone.y<bone.relatedKey.y+bone.height+2:
                 timeDifference=bone.relatedKey.keyHitTime-bone.hitTime
@@ -286,11 +320,13 @@ class Music:
                     pygame.mixer.Sound(bone.relatedKey.noise).play()
                     thisScore=(self.quarter-timeDifference)/100
                     self.score+=thisScore
-                    bone.adjust(thisScore)
+                    bone.adjust()
+                    bone.relatedKey.sayScore(thisScore, self.quarter/100)
             #just in case something is weird
             elif bone.y>bone.relatedKey.y+bone.height*2:
                 #print("really slow")
-                bone.adjust(200)
+                bone.relatedKey.sayScore(-200, self.quarter/100)
+                bone.adjust()
             #error checking
                     
     def getMusic(self):
@@ -339,7 +375,7 @@ class Music:
 
         #saving the positions     
         for i in range (0,numKeys):
-            self.positions.append(i*spacing+width//2)
+            self.positions.append(i*spacing+width//2-10)
             self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), const.keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteNoises[i]))
     
 
@@ -356,7 +392,6 @@ class Buttons:
         self.text=text
         self.song=song
         self.rect=(x, y, width, height)
-
 
 
     def update(self):

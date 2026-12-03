@@ -1,3 +1,6 @@
+"""Code for the intro/title screen"""
+
+
 import pygame
 import utilities as util
 import constants as const
@@ -5,6 +8,7 @@ import classes
 import gameVariables as gVar
 
 # pylint: disable=no-member
+# pylint: disable=invalid-name
 
 
 def showTitleScreen():

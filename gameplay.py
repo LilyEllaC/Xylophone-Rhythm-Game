@@ -1,3 +1,5 @@
+"""The code for the actual gameplay"""
+
 import constants as const
 import utilities as util
 import gameVariables as gVar

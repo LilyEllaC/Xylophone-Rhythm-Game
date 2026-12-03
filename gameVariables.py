@@ -1,7 +1,9 @@
-import pygame
+"""Variables that we want to be able to access from another file"""
+
 import classes
 import constants as const
 # pylint: disable=no-member
+# pylint: disable=invalid-name
 
 
 music=None

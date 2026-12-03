@@ -1,5 +1,7 @@
-import pygame
+"""Main file"""
+
 import asyncio
+import pygame
 import constants as const
 import gameplay
 import intro
@@ -8,6 +10,7 @@ import intro
 
 # important stuff
 # pylint: disable=no-member
+# pylint: disable=invalid-name
 pygame.init()
 running=True
 gameState="intro"
