@@ -69,7 +69,7 @@ class XyloKeys:
         key=pygame.key.get_pressed()
         #self.keyHitTime=pygame.time.get_ticks()
 
-        if key[self.key] or random.randint(0,10)==5:
+        if key[self.key] or random.randint(0,10)==15:
             if not self.keyHit:
                 self.keyHitTime=pygame.time.get_ticks()
             self.keyHit=True
