@@ -67,7 +67,7 @@ class XyloKeys:
 
     def hitKey(self):
         key=pygame.key.get_pressed()
-        #self.keyHitTime=pygame.time.get_ticks()
+        self.keyHitTime=pygame.time.get_ticks()
 
         if key[self.key] or random.randint(0,20)==40:
             if not self.keyHit:
@@ -109,7 +109,6 @@ class XyloKeys:
         if self.timer>0:
             util.toScreen(self.scoreWord, const.FONT30, self.wordColour, self.placement, self.y-30)
             self.timer-=1/const.FPS
-
 
 
 class Bone:
@@ -208,6 +207,9 @@ class Music:
 
         #score!
         self.score=0
+        self.streak=0
+        self.maxStreak=0
+        self.maxScore=0
 
 
         #bones
@@ -230,8 +232,6 @@ class Music:
         self.quarter=(1/self.tempo)*60000/4
         #print("quarter beat in ms: "+str(self.quarter))
 
-
-
     def whenToDrop(self):
         #check if the current time is a beat
         self.previousTime=self.time
@@ -250,6 +250,8 @@ class Music:
                 if barNum==self.currentBarNum:
                     if self.noteNums[i]==self.halfBeatNum:
                         print(self.noteOrder[i])
+                        if self.noteOrder[i]=="DONE":
+                            return "done"
                         self.dropTheBone(self.bones, i)
                     
 
@@ -258,6 +260,7 @@ class Music:
             if self.halfBeatNum==9:
                 self.halfBeatNum=1
                 self.currentBarNum+=1
+        return "game"
         
     def dropTheBone(self, bones:Bone, i):
         #see if there are any bones that aren't moving
@@ -278,9 +281,11 @@ class Music:
         self.foundBone=False
 
     def boneStuff(self):
-
+        #showing the score and streak
         util.toScreen("Score: "+str(round(self.score, 3)), const.FONT30, const.BLACK, const.WIDTH-100, 100)
-
+        if self.streak>0:
+            self.maxStreak=len(self.noteOrder)-1
+            util.toScreen("x "+str(1+0.05*self.streak), const.FONT30, const.STREAK_COLOURS[round((self.streak/self.maxStreak)/(self.maxStreak/self.maxStreak)*len(const.STREAK_COLOURS))-1], const.WIDTH-50, 120)
         #checking on all of the bones
         for bone in self.bones:
 
@@ -298,18 +303,22 @@ class Music:
                 bone.image=bone.imageGlowing
                 #checking if the times are close
                 timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
-            
+
+                #giving the score if they hit too early
                 if timeDifference<self.quarter:
-                    print("fast")
+                    #print("fast")
                     pygame.mixer.Sound(bone.relatedKey.noise).play()
                     thisScore=(self.quarter-timeDifference)/100
-                    self.score+=thisScore
+                    #streak
+                    self.streak+=1
+                    self.score+=thisScore*(1+0.05*self.streak)
                     bone.adjust()
                     bone.relatedKey.sayScore(thisScore, self.quarter/100)
             #check for too slow
             else:
                 if pygame.time.get_ticks()-bone.hitTime>self.quarter and not bone.notCollided:
                     bone.image=bone.imagePlain
+                    self.streak=0
                     bone.adjust()
                     bone.relatedKey.sayScore(-200, self.quarter/100)
             #check for slightly slower
@@ -319,12 +328,15 @@ class Music:
                     #print("slow")
                     pygame.mixer.Sound(bone.relatedKey.noise).play()
                     thisScore=(self.quarter-timeDifference)/100
-                    self.score+=thisScore
+                    #streak stuff
+                    self.streak+=1
+                    self.score+=thisScore*(1+0.05*self.streak)
                     bone.adjust()
                     bone.relatedKey.sayScore(thisScore, self.quarter/100)
             #just in case something is weird
             elif bone.y>bone.relatedKey.y+bone.height*2:
-                #print("really slow")
+                print("error")
+                self.streak=0
                 bone.relatedKey.sayScore(-200, self.quarter/100)
                 bone.adjust()
             #error checking
@@ -348,7 +360,14 @@ class Music:
             sound=sound[sound.find(" ")+1:]
             self.noteOrder.append(sound)
         
-        
+        #max streak and score
+        self.maxStreak=len(self.noteOrder)-1
+        print("note order: "+str(len(self.noteOrder))+"   streak: "+str(self.maxStreak))
+        if self.musicFile=="jingle_bells.txt":
+            self.maxScore=370
+        else:
+            self.maxScore=((1/self.tempo)*60000/4)*(1+0.05*(self.maxStreak/2))
+        print("Max Score: "+str(((1/self.tempo)*60000/4)*(1+0.05*(self.maxStreak/2))))
 
         #make the keys for that song:
         self.makeKeys()

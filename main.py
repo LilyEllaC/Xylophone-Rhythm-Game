@@ -3,8 +3,10 @@
 import asyncio
 import pygame
 import constants as const
+import utilities as util
 import gameplay
 import intro
+import end
 
 
 
@@ -27,12 +29,18 @@ async def main():
                 running=False
             if gameState=="intro":
                 gameState=intro.checkPresses(event, gameState)
+            if gameState=="done":
+                gameState=end.checkPresses(event)
 
         #playing the game
         if gameState=="game":
-            gameplay.runGame()
+            gameState=gameplay.runGame()
         elif gameState=="intro":
             intro.showTitleScreen()
+        elif gameState=="done":
+            end.showEnd()
+        else: #error checking
+            util.toScreen("ERROR", const.FONT200, const.BLACK, const.WIDTH//2, const.HEIGHT//2)
 
 
         #end of frame stuff

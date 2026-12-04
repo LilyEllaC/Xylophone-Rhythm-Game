@@ -4,7 +4,8 @@ import constants as const
 import utilities as util
 import gameVariables as gVar
 
-
+# pylint: disable=no-member
+# pylint: disable=invalid-name
 
 def runGame():
     const.SCREEN.fill(const.LIGHT_BLUE)
@@ -16,5 +17,7 @@ def runGame():
         key.draw()
 
     #time counting
-    gVar.music.whenToDrop()
+    gameState=gVar.music.whenToDrop()
     gVar.music.boneStuff()
+
+    return gameState
