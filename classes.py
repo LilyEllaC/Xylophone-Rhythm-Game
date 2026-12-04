@@ -72,11 +72,12 @@ class XyloKeys:
         if key[self.key] or random.randint(0,10)==15:
             if not self.keyHit:
                 self.keyHitTime=pygame.time.get_ticks()
+                if self.intro:
+                    pygame.mixer.Sound(self.noise).play()
             self.keyHit=True
             self.colour=self.colour2
             self.pawY=self.y
-            if self.intro:
-                pygame.mixer.Sound(self.noise).play()
+            
         else:
             self.keyHit=False
             self.colour=self.colour1
@@ -122,7 +123,7 @@ class Bone:
         self.timeToFall=time
 
         self.notePosition=0
-        
+        self.playedNote=False
 
         #moving stuff
         self.moving=False
@@ -131,6 +132,7 @@ class Bone:
         self.hitTime=0
         self.relatedKey=None
         self.notCollided=True
+        self.hit=False
 
         #appearance
         image=pygame.image.load("bonePlain.svg")
@@ -163,8 +165,10 @@ class Bone:
         self.x=location
         self.rect.x=self.x
         self.rect.y=self.y
+        self.hit=False
         self.dropTime=pygame.time.get_ticks()
         self.predictedLandTime=self.dropTime+self.timeToFall
+        self.playedNote=False
 
     def adjust(self):
         self.moving=False
@@ -266,7 +270,7 @@ class Music:
     def dropTheBone(self, bones:Bone, i):
         #see if there are any bones that aren't moving
         for bone in bones:
-            if not bone.moving and not self.foundBone:
+            if not bone.moving and bone.playedNote and not self.foundBone:
                 #doing stuff to actually drop the bones
                 self.foundBone=True
                 self.notePosition=self.noteNames.index(self.noteOrder[i])
@@ -308,15 +312,17 @@ class Music:
                 #giving the score if they hit too early
                 if timeDifference<self.quarter:
                     #print("fast")
-                    pygame.mixer.Sound(bone.relatedKey.noise).play()
                     thisScore=(self.quarter-timeDifference)/100
                     #streak
                     self.streak+=1
-                    if self.streak>self.highestStreak: self.highestStreak=self.streak
+                    if self.streak>self.highestStreak: 
+                        self.highestStreak=self.streak
                     self.numHit+=1
-                    if thisScore>(self.quarter/100)*3/4: self.numPerfect+=1
+                    if thisScore>(self.quarter/100)*3/4: 
+                        self.numPerfect+=1
                     self.score+=thisScore*(1+0.05*self.streak)
                     bone.adjust()
+                    bone.hit=True
                     bone.relatedKey.sayScore(thisScore, self.quarter/100)
             #check for too slow
             else:
@@ -330,15 +336,17 @@ class Music:
                 timeDifference=bone.relatedKey.keyHitTime-bone.hitTime
                 if timeDifference<self.quarter and timeDifference>0:
                     #print("slow")
-                    pygame.mixer.Sound(bone.relatedKey.noise).play()
                     thisScore=(self.quarter-timeDifference)/100
                     #streak stuff
                     self.streak+=1
-                    if self.streak>self.highestStreak: self.highestStreak=self.streak
+                    if self.streak>self.highestStreak: 
+                        self.highestStreak=self.streak
                     self.numHit+=1
-                    if thisScore>(self.quarter/100)*3/4: self.numPerfect+=1
+                    if thisScore>(self.quarter/100)*3/4: 
+                        self.numPerfect+=1
                     self.score+=thisScore*(1+0.05*self.streak)
                     bone.adjust()
+                    bone.hit=True
                     bone.relatedKey.sayScore(thisScore, self.quarter/100)
             #just in case something is weird
             elif bone.y>bone.relatedKey.y+bone.height*2:
@@ -346,7 +354,12 @@ class Music:
                 self.streak=0
                 bone.relatedKey.sayScore(-200, self.quarter/100)
                 bone.adjust()
-            #error checking
+            #if current time-hit time>mistake time and it hasn't played the note yet and it was hit
+           
+            if self.time-bone.hitTime>self.quarter and not bone.playedNote and bone.hit:
+                pygame.mixer.Sound(bone.relatedKey.noise).play()
+                bone.playedNote=True
+                print("playing sound")
                     
     def getMusic(self):
         self.music=[]
