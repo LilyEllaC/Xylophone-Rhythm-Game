@@ -11,7 +11,13 @@ import gameVariables as gVar
 
 def showEnd():
     const.SCREEN.fill(const.LIGHT_GREEN)
-    util.toScreen("Your Score: "+str(round(gVar.music.score,2)), const.FONT50, const.BLACK, const.WIDTH//2, 200)
+    util.toScreen("Your Score: "+str(round(gVar.music.score,2)), const.FONT50, const.BLACK, const.WIDTH//2, 100)
+    util.toScreen("Number hit: "+str(round(gVar.music.numHit,2))+" / "+str(gVar.music.maxStreak), const.FONT30, const.BLACK, const.WIDTH//2, 150)
+    util.toScreen("Number Perfect: "+str(round(gVar.music.numPerfect,2)), const.FONT30, const.BLACK, const.WIDTH//2, 180)
+    util.toScreen("Highest Streak: "+str(round(gVar.music.highestStreak,2)), const.FONT30, const.BLACK, const.WIDTH//2, 210)
+
+
+    
     #having a button
     for button in gVar.buttons:
         button.draw()

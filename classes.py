@@ -67,9 +67,9 @@ class XyloKeys:
 
     def hitKey(self):
         key=pygame.key.get_pressed()
-        self.keyHitTime=pygame.time.get_ticks()
+        #self.keyHitTime=pygame.time.get_ticks()
 
-        if key[self.key] or random.randint(0,20)==40:
+        if key[self.key] or random.randint(0,10)==5:
             if not self.keyHit:
                 self.keyHitTime=pygame.time.get_ticks()
             self.keyHit=True
@@ -140,7 +140,6 @@ class Bone:
         self.image=self.imagePlain
         self.rect=self.image.get_rect()
         
-
     def draw(self, time):
         const.SCREEN.blit(self.image, (self.x, self.y))
         #hitbox
@@ -157,8 +156,7 @@ class Bone:
         self.rect.x=self.x
         
         if self.speed<0.2:
-            print(self.speed)
-            
+            print(self.speed)         
 
     def dropBone(self, location):
         self.moving=True
@@ -210,6 +208,9 @@ class Music:
         self.streak=0
         self.maxStreak=0
         self.maxScore=0
+        self.highestStreak=0
+        self.numHit=0
+        self.numPerfect=0
 
 
         #bones
@@ -282,10 +283,10 @@ class Music:
 
     def boneStuff(self):
         #showing the score and streak
-        util.toScreen("Score: "+str(round(self.score, 3)), const.FONT30, const.BLACK, const.WIDTH-100, 100)
+        util.toScreen("Score: "+str(round(self.score, 2)), const.FONT30, const.BLACK, const.WIDTH-100, 100)
         if self.streak>0:
             self.maxStreak=len(self.noteOrder)-1
-            util.toScreen("x "+str(1+0.05*self.streak), const.FONT30, const.STREAK_COLOURS[round((self.streak/self.maxStreak)/(self.maxStreak/self.maxStreak)*len(const.STREAK_COLOURS))-1], const.WIDTH-50, 120)
+            util.toScreen("x "+str(round(1+0.05*self.streak, 2)), const.FONT30, const.STREAK_COLOURS[round((self.streak/self.maxStreak)/(self.maxStreak/self.maxStreak)*len(const.STREAK_COLOURS))-1], const.WIDTH-50, 120)
         #checking on all of the bones
         for bone in self.bones:
 
@@ -311,6 +312,9 @@ class Music:
                     thisScore=(self.quarter-timeDifference)/100
                     #streak
                     self.streak+=1
+                    if self.streak>self.highestStreak: self.highestStreak=self.streak
+                    self.numHit+=1
+                    if thisScore>(self.quarter/100)*3/4: self.numPerfect+=1
                     self.score+=thisScore*(1+0.05*self.streak)
                     bone.adjust()
                     bone.relatedKey.sayScore(thisScore, self.quarter/100)
@@ -330,6 +334,9 @@ class Music:
                     thisScore=(self.quarter-timeDifference)/100
                     #streak stuff
                     self.streak+=1
+                    if self.streak>self.highestStreak: self.highestStreak=self.streak
+                    self.numHit+=1
+                    if thisScore>(self.quarter/100)*3/4: self.numPerfect+=1
                     self.score+=thisScore*(1+0.05*self.streak)
                     bone.adjust()
                     bone.relatedKey.sayScore(thisScore, self.quarter/100)
