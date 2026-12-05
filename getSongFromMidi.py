@@ -17,7 +17,10 @@ def changeCSVtoTXT(fileName):
             musicInfo.append(line.strip())\
 
     #getting the tempo. initially in micro seconds per beat
-    tempo=musicInfo[2]
+    for line in musicInfo:
+        if line.upper().find("TEMPO")!=-1:
+            tempo=line
+            break
     tempo=tempo[tempo.find(" ")+1:]
     tempo=tempo[tempo.find(" ")+1:]
     tempo=tempo[tempo.find(" ")+1:]
@@ -27,8 +30,13 @@ def changeCSVtoTXT(fileName):
     # going through all of the lines
     for line in musicInfo:
         line=line.upper() #NOTE_ON_C ==note_on_c in midi, so it could be different for different files
-        #only dealing with the ones where a note is starting being played
-        if line.find("NOTE_ON_C")!=-1:
+        #getting the channel (instrument number)
+        channel=line[line.find(" ")+1:]
+        channel=channel[channel.find(" ")+1:]
+        channel=channel[channel.find(" ")+1:]
+        channel=channel[:channel.find(",")]
+        #only dealing with the ones where a note is starting being played and it is the same instrument
+        if line.find("NOTE_ON_C")!=-1 and channel=="0":
             noteInfoOrder.append(line)
 
             #now adding the times to a list
@@ -45,7 +53,6 @@ def changeCSVtoTXT(fileName):
                 barNum=barNumsUsed[-1]+1
             barNumsUsed.append(barNum)
             time=str(int(barNum))+"-"+str(int(eighthNote))
-            print("time: "+time)
 
             #dealing with the notes played
             note=line[line.find(" ")+1:]
@@ -63,14 +70,17 @@ def changeCSVtoTXT(fileName):
                 notePosition+=10
             while notePosition>19:
                 notePosition-=10
-            noteName=const.soundEffectOrder[notePosition]
+            #removing notes that are Db or Gb cause they are annoying
+            if notePosition!=1 or notePosition!=6 or notePosition!=13:
+                noteName=const.soundEffectOrder[notePosition]
+            else: 
+                noteName=""
 
             #adding to the list of notes
             if noteName not in notesUsed:
                 notesUsed.append(noteName)
 
             #adding the note to the new file
-            print("time then note name: "+time+" "+noteName)
             newFile.append(time+" "+noteName+"\n")
 
     
@@ -81,7 +91,8 @@ def changeCSVtoTXT(fileName):
         notesUsedStr=notesUsedStr+note+" "
     newFile.insert(1, notesUsedStr+"\n\n")
 
-
+    if len(notesUsed)>9:
+        newFile.insert(0, "DOESN'T WORK IT'S TOO BIG")
 
     #making the name for the new file
     newFileName=fileName[:-3]+"txt"
@@ -91,4 +102,4 @@ def changeCSVtoTXT(fileName):
         file.writelines(newFile)
 
 
-changeCSVtoTXT("carol_of_the_bells.csv")
+changeCSVtoTXT("sleigh_ride.csv")
