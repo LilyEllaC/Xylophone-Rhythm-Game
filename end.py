@@ -16,7 +16,22 @@ def showEnd():
     util.toScreen("Number Perfect: "+str(round(gVar.music.numPerfect,2)), const.FONT30, const.BLACK, const.WIDTH//2, 180)
     util.toScreen("Highest Streak: "+str(round(gVar.music.highestStreak,2)), const.FONT30, const.BLACK, const.WIDTH//2, 210)
 
+    #check high score:
+    highScore=util.getFromFile(gVar.music.musicFile, len(gVar.music.music)+2)
+    if gVar.music.score>float(highScore):
+        util.pushToFile(str(round(gVar.music.score,2)), gVar.music.musicFile)
+        gVar.newHighScore=True
+        print("high SCORE!!!!!!!")
+        for button in gVar.buttons:
+            if button.song==gVar.music.musicFile:
+                button.text2="Score: "+str(round(gVar.music.score,2))
+                break
+    
 
+
+    if gVar.newHighScore:
+        util.toScreen("New High Score!", const.FONT20, const.PURPLE, const.WIDTH//2, 70)
+    
     
     #having a button
     for button in gVar.buttons:
@@ -31,6 +46,8 @@ def checkPresses(event):
             if button.hoveredOver:
                 gVar.music=classes.Music(button.song)
                 gVar.xyloKeys=gVar.music.xyloKeys
+                #resetting the fact the the most recent play was a new high score
+                gVar.newHighScore=False
                 print("returning to playing")
                 return "game"
 

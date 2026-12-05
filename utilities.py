@@ -15,3 +15,27 @@ def toScreen(words, font, colour, x, y):
 def toScreen2(words1, words2, font, colour, x, y):
     toScreen(words1, font, colour, x, y - font.get_height() // 2)
     toScreen(words2, font, colour, x, y + font.get_height() // 2)
+
+
+
+#getting from and pushing to files
+def getFromFile(fileName, lineNum):
+    with open(fileName, 'r') as file:
+        for index, line in enumerate(file):
+            if index==lineNum:
+                return line.rstrip("\n")
+    return "1000"
+
+#push name to file
+def pushToFile(score, fileName):
+    #opening the file
+    with open(fileName, 'r') as file:
+        lines=file.readlines()
+
+    
+    
+    lines[len(lines)-1]=score
+
+    #actually replacing the words
+    with open(fileName, 'w') as file:
+        file.writelines(lines)

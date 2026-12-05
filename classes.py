@@ -379,9 +379,12 @@ class Music:
             self.noteNums.append(int(sound[sound.find("-")+1:sound.find(" ")]))
             sound=sound[sound.find(" ")+1:]
             self.noteOrder.append(sound)
+            #stopping before it reaches the high score
+            if sound=="DONE":
+                break
         
         #max streak and score
-        self.maxStreak=len(self.noteOrder)-1
+        self.maxStreak=len(self.noteOrder)-2
         print("note order: "+str(len(self.noteOrder))+"   streak: "+str(self.maxStreak))
         if self.musicFile=="jingle_bells.txt":
             self.maxScore=370
@@ -419,7 +422,7 @@ class Music:
     
 
 class Buttons:
-    def __init__(self, x, y, width, height, colourNorm, colourHovered, text, song):
+    def __init__(self, x, y, width, height, colourNorm, colourHovered, text1, song, text2=""):
         self.x=x
         self.y=y
         self.width=width
@@ -428,7 +431,8 @@ class Buttons:
         self.colourNorm=colourNorm
         self.colourHover=colourHovered
         self.colour=colourNorm
-        self.text=text
+        self.text=text1
+        self.text2=text2
         self.song=song
         self.rect=(x, y, width, height)
 
@@ -447,6 +451,6 @@ class Buttons:
         pygame.draw.rect(const.SCREEN, self.colour, self.rect)
         pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
         #words on the button
-        util.toScreen(self.text, const.FONT30, const.BLACK, self.x+self.width//2, self.y+self.height//2)
+        util.toScreen2(self.text, self.text2, const.FONT30, const.BLACK, self.x+self.width//2, self.y+self.height//2)
         #checking if the mouse is over it
         self.update()

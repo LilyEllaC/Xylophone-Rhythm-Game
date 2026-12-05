@@ -1,5 +1,5 @@
 """The code for the actual gameplay"""
-
+import pygame
 import constants as const
 import utilities as util
 import gameVariables as gVar
@@ -15,9 +15,19 @@ def runGame():
     #drawing the keys
     for key in gVar.xyloKeys:
         key.draw()
+    #drawing the quit button
+    gVar.quitButton.draw()
 
     #time counting
     gameState=gVar.music.whenToDrop()
     gVar.music.boneStuff()
 
     return gameState
+
+def checkPresses(event):
+    if event.type==pygame.MOUSEBUTTONDOWN:
+        
+        if gVar.quitButton.hoveredOver:
+            return "intro"
+                
+    return "game"

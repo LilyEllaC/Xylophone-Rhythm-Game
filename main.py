@@ -29,7 +29,9 @@ async def main():
                 running=False
             if gameState=="intro":
                 gameState=intro.checkPresses(event, gameState)
-            if gameState=="done":
+            elif gameState=="game":
+                gameState=gameplay.checkPresses(event)
+            elif gameState=="done":
                 gameState=end.checkPresses(event)
 
         #playing the game
