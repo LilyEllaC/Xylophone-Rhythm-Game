@@ -454,3 +454,5 @@ class Buttons:
         util.toScreen2(self.text, self.text2, const.FONT30, const.BLACK, self.x+self.width//2, self.y+self.height//2)
         #checking if the mouse is over it
         self.update()
+
+
