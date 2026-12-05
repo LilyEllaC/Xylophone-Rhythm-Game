@@ -36,7 +36,7 @@ def changeCSVtoTXT(fileName):
         channel=channel[channel.find(" ")+1:]
         channel=channel[:channel.find(",")]
         #only dealing with the ones where a note is starting being played and it is the same instrument
-        if line.find("NOTE_ON_C")!=-1 and channel=="0":
+        if line.find("NOTE_ON_C")!=-1:# and channel=="9":
             noteInfoOrder.append(line)
 
             #now adding the times to a list
@@ -51,6 +51,8 @@ def changeCSVtoTXT(fileName):
             #checking if there are time gaps and fixing them
             if len(barNumsUsed)>0 and barNum>barNumsUsed[-1]+1:
                 barNum=barNumsUsed[-1]+1
+            elif len(barNumsUsed)==0 and barNum>0:
+                barNum=0
             barNumsUsed.append(barNum)
             time=str(int(barNum))+"-"+str(int(eighthNote))
 
@@ -91,8 +93,10 @@ def changeCSVtoTXT(fileName):
         notesUsedStr=notesUsedStr+note+" "
     newFile.insert(1, notesUsedStr+"\n\n")
 
-    if len(notesUsed)>9:
-        newFile.insert(0, "DOESN'T WORK IT'S TOO BIG")
+    #putting the done and high score at the end
+    time=str(int(time[:time.find("-")])+2)+"-0 DONE"
+    newFile.append(time+"\n")
+    newFile.append("0")
 
     #making the name for the new file
     newFileName=fileName[:-3]+"txt"
@@ -101,5 +105,5 @@ def changeCSVtoTXT(fileName):
     with open(newFileName, 'w') as file:
         file.writelines(newFile)
 
-
+#carol_of_the_bells
 changeCSVtoTXT("sleigh_ride.csv")

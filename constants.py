@@ -20,7 +20,8 @@ pygame.display.set_caption(WINDOW_CAPTION)
 #actual sounds
 #                        1               2                 3                   4           5             6                   7                      8            9                   0               1               2               3                   4                   5                   6           7               8                   9       
 #                       Bb              B               C               D                    Eb                  E               F                  G            AB                  A               BB                  B               C              D               E                   F               G                   AB                   A
-xyloNoisesList=["sounds/Bb4.wav", "sounds/C4.wav", "sounds/D4.wav", "sounds/Eb4.wav", "sounds/E4.wav", "sounds/F4.wav", "sounds/G4.wav", "sounds/Ab5.wav", "sounds/A5.wav", "sounds/Bb5.wav", "sounds/B5.wav", "sounds/C5.wav", "sounds/D5.wav", "sounds/Eb5.wav", "sounds/E5.wav", "sounds/F5.wav", "sounds/G5.wav", "sounds/Ab6_1.wav", "sounds/Ab6.wav", "sounds/A6.wav"] 
+xyloNoisesList=["sounds/Bb4.wav", "sounds/D4.wav", "sounds/Eb4.wav", "sounds/E4.wav", "sounds/F4.wav", "sounds/G4.wav", "sounds/Ab5.wav", "sounds/A5.wav", "sounds/Bb5.wav", "sounds/B5.wav", "sounds/C5.wav", "sounds/D5.wav", "sounds/Eb5.wav", "sounds/E5.wav", "sounds/F5.wav", "sounds/G5.wav", "sounds/Ab6_1.wav", "sounds/Ab6.wav", "sounds/A6.wav"] 
+xyloIntroNoises=["sounds/Bb4.wav", "sounds/Eb4.wav", "sounds/E4.wav", "sounds/F4.wav", "sounds/Ab5.wav", "sounds/A5.wav", "sounds/B5.wav"]
 soundEffectOrder=["Bb4", "B4", "C4", "D4", "Eb4", "E4", "F4", "G4", "Ab5", "A5", "Bb5", "B5", "C5", "D5", "Eb5", "E5", "F5", "G5", "Ab6", "A6"]
 print("noises"+str(len(xyloNoisesList))+   "names"+str(len(soundEffectOrder)))
 #                    1       2    3     4     5     6       7     8     9     0       1     2     3     4      5     6     7      8     9      

@@ -67,7 +67,7 @@ class XyloKeys:
 
     def hitKey(self):
         key=pygame.key.get_pressed()
-        #self.keyHitTime=pygame.time.get_ticks()
+        self.keyHitTime=pygame.time.get_ticks()
 
         if key[self.key] or random.randint(0,10)==15:
             if not self.keyHit:
@@ -123,6 +123,7 @@ class Bone:
         self.timeToFall=time
 
         self.notePosition=0
+        self.noise=None
         self.playedNote=False
 
         #moving stuff
@@ -160,7 +161,7 @@ class Bone:
         if self.speed<0.2:
             print(self.speed)         
 
-    def dropBone(self, location):
+    def dropBone(self, location, noise):
         self.moving=True
         self.x=location
         self.rect.x=self.x
@@ -168,6 +169,7 @@ class Bone:
         self.hit=False
         self.dropTime=pygame.time.get_ticks()
         self.predictedLandTime=self.dropTime+self.timeToFall
+        self.noise=noise
         self.playedNote=False
 
     def adjust(self):
@@ -273,14 +275,16 @@ class Music:
             if not bone.moving and bone.playedNote and not self.foundBone:
                 #doing stuff to actually drop the bones
                 self.foundBone=True
-                self.notePosition=self.noteNames.index(self.noteOrder[i])
+                self.notePosition=self.noteNames.index(self.noteOrder[i][0])
                 bone.relatedKey=self.xyloKeys[self.notePosition]
-                bone.dropBone(self.positions[self.notePosition])
+                sound=const.xyloNoisesList[const.soundEffectOrder.index(self.noteOrder[i])]
+                bone.dropBone(self.positions[self.notePosition], sound)
                 break
         if not self.foundBone:
             bone=Bone(0, -100, self.boneSpeed, self.boneWidth, self.boneTime)
-            self.notePosition=self.noteNames.index(self.noteOrder[i])
-            bone.dropBone(self.positions[self.notePosition])
+            self.notePosition=self.noteNames.index(self.noteOrder[i][0])
+            sound=const.xyloNoisesList[const.soundEffectOrder.index(self.noteOrder[i])]
+            bone.dropBone(self.positions[self.notePosition], sound)
             bone.relatedKey=self.xyloKeys[self.notePosition]
             self.bones.append(bone)
         self.foundBone=False
@@ -355,9 +359,8 @@ class Music:
                 bone.relatedKey.sayScore(-200, self.quarter/100)
                 bone.adjust()
             #if current time-hit time>mistake time and it hasn't played the note yet and it was hit
-           
             if self.time-bone.hitTime>self.quarter and not bone.playedNote and bone.hit:
-                pygame.mixer.Sound(bone.relatedKey.noise).play()
+                pygame.mixer.Sound(bone.noise).play()
                 bone.playedNote=True
                 print("playing sound")
                     
@@ -396,25 +399,18 @@ class Music:
         self.makeKeys()
 
     def makeKeys(self):
-        while self.notes.find(" ")!=-1:
-            self.noteNames.append(self.notes[:self.notes.find(" ")])
-            self.notes=self.notes[self.notes.find(" ")+1:]
-            print(self.notes, self.noteNames)
-        self.noteNames.append(self.notes)
-        print("number of notes: ", len(self.noteNames))
-        print(self.noteNames)
+        self.noteNames=["B", "C", "D", "E", "F", "G", "A"]
 
         #getting all of the sound effects
-        for note in self.noteNames:
-            self.noteNoises.append(const.xyloNoisesList[const.soundEffectOrder.index(note)])
+        for i in range(0, 7):
+            self.noteNoises.append(const.xyloIntroNoises[i])
 
 
-        numKeys=len(self.noteNames)
+        numKeys=7
         spacing=(const.WIDTH-const.WIDTH//(2*numKeys))//numKeys
         width=spacing*3//4
 
     
-
         #saving the positions     
         for i in range (0,numKeys):
             self.positions.append(i*spacing+width//2-10)
