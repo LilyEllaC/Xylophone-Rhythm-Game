@@ -6,10 +6,11 @@ import utilities as util
 
 # pylint: disable=no-member
 # pylint: disable=invalid-name
+# pylint: disable=trailing-whitespace
 
 #initiallizing the sound thing for pygame
 pygame.mixer.init()
-
+pygame.mixer.set_num_channels(16)
 
 # xylophone keys
 class XyloKeys:
@@ -124,6 +125,7 @@ class Bone:
 
         self.notePosition=0
         self.noise=None
+        self.volume=0
         self.playedNote=False
 
         #moving stuff
@@ -161,7 +163,7 @@ class Bone:
         if self.speed<0.2:
             print(self.speed)         
 
-    def dropBone(self, location, noise):
+    def dropBone(self, location, noise, volume):
         self.moving=True
         self.x=location
         self.rect.x=self.x
@@ -169,7 +171,8 @@ class Bone:
         self.hit=False
         self.dropTime=pygame.time.get_ticks()
         self.predictedLandTime=self.dropTime+self.timeToFall
-        self.noise=noise
+        self.noise=pygame.mixer.Sound(noise)
+        self.noise.set_volume(volume)
         self.playedNote=False
 
     def adjust(self):
@@ -186,6 +189,7 @@ class Music:
         self.barNums=[]
         self.noteNums=[]
         self.noteOrder=[]
+        self.volumeOrder=[]
 
         self.tempo=None
         self.notes=None
@@ -278,13 +282,13 @@ class Music:
                 self.notePosition=self.noteNames.index(self.noteOrder[i][0])
                 bone.relatedKey=self.xyloKeys[self.notePosition]
                 sound=const.xyloNoisesList[const.soundEffectOrder.index(self.noteOrder[i])]
-                bone.dropBone(self.positions[self.notePosition], sound)
+                bone.dropBone(self.positions[self.notePosition], sound, self.volumeOrder[i])
                 break
         if not self.foundBone:
             bone=Bone(0, -100, self.boneSpeed, self.boneWidth, self.boneTime)
             self.notePosition=self.noteNames.index(self.noteOrder[i][0])
             sound=const.xyloNoisesList[const.soundEffectOrder.index(self.noteOrder[i])]
-            bone.dropBone(self.positions[self.notePosition], sound)
+            bone.dropBone(self.positions[self.notePosition], sound, self.volumeOrder[i])
             bone.relatedKey=self.xyloKeys[self.notePosition]
             self.bones.append(bone)
         self.foundBone=False
@@ -360,7 +364,7 @@ class Music:
                 bone.adjust()
             #if current time-hit time>mistake time and it hasn't played the note yet and it was hit
             if self.time-bone.hitTime>self.quarter and not bone.playedNote and bone.hit:
-                pygame.mixer.Sound(bone.noise).play()
+                bone.noise.play()
                 bone.playedNote=True
                 print("playing sound")
                     
@@ -380,11 +384,14 @@ class Music:
         for sound in self.music:
             self.barNums.append(int(sound[:sound.find("-")]))
             self.noteNums.append(int(sound[sound.find("-")+1:sound.find(" ")]))
-            sound=sound[sound.find(" ")+1:]
-            self.noteOrder.append(sound)
+            isDone=sound[sound.find(" ")+1:]
             #stopping before it reaches the high score
-            if sound=="DONE":
+            if isDone=="DONE":
+                self.noteOrder.append(sound[sound.find(" ")+1:])
                 break
+            #doing this after so I don't have to give the DONE stuff
+            self.noteOrder.append(sound[sound.find(" ")+1:sound.find(",")])
+            self.volumeOrder.append(float(sound[sound.find(",")+1:]))
         
         #max streak and score
         self.maxStreak=len(self.noteOrder)-2

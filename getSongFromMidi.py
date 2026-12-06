@@ -82,8 +82,19 @@ def changeCSVtoTXT(fileName):
             if noteName not in notesUsed:
                 notesUsed.append(noteName)
 
-            #adding the note to the new file
-            newFile.append(time+" "+noteName+"\n")
+            #dealing with the volume (velocity)
+            volume=line[line.find(" ")+1:]
+            volume=volume[volume.find(" ")+1:]
+            volume=volume[volume.find(" ")+1:]
+            volume=volume[volume.find(" ")+1:]
+            volume=volume[volume.find(" ")+1:]
+
+            #get it into a decimal. value is between 1 and 127
+            volume=int(volume)/127
+
+
+            #adding everything to the new file
+            newFile.append(time+" "+noteName+","+str(volume)+"\n")
 
     
 
