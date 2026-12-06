@@ -35,8 +35,17 @@ def changeCSVtoTXT(fileName):
         channel=channel[channel.find(" ")+1:]
         channel=channel[channel.find(" ")+1:]
         channel=channel[:channel.find(",")]
+
+        #getting the volume because some files use volume 0 as stopping
+        #dealing with the volume (velocity)
+        volume=line[line.find(" ")+1:]
+        volume=volume[volume.find(" ")+1:]
+        volume=volume[volume.find(" ")+1:]
+        volume=volume[volume.find(" ")+1:]
+        volume=volume[volume.find(" ")+1:]
+
         #only dealing with the ones where a note is starting being played and it is the same instrument
-        if line.find("NOTE_ON_C")!=-1:# and channel=="9":
+        if line.find("NOTE_ON_C")!=-1 and volume!="0":# and channel=="9":
             noteInfoOrder.append(line)
 
             #now adding the times to a list
@@ -82,13 +91,7 @@ def changeCSVtoTXT(fileName):
             if noteName not in notesUsed:
                 notesUsed.append(noteName)
 
-            #dealing with the volume (velocity)
-            volume=line[line.find(" ")+1:]
-            volume=volume[volume.find(" ")+1:]
-            volume=volume[volume.find(" ")+1:]
-            volume=volume[volume.find(" ")+1:]
-            volume=volume[volume.find(" ")+1:]
-
+            
             #get it into a decimal. value is between 1 and 127
             volume=int(volume)/127
 
@@ -117,4 +120,4 @@ def changeCSVtoTXT(fileName):
         file.writelines(newFile)
 
 #carol_of_the_bells
-changeCSVtoTXT("sleigh_ride.csv")
+changeCSVtoTXT("carol_of_the_bells.csv")
