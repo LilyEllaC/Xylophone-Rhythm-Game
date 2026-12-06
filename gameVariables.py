@@ -18,11 +18,14 @@ buttonWidth=130
 for i in range (0,numButtons):
     buttons.append(classes.Buttons(const.WIDTH*(i+1)//(1+numButtons)-buttonWidth//2, const.HEIGHT//2, buttonWidth, 100, const.BLUE, const.DARK_BLUE, songNames[i], songs[i]))
 
+#sound effects
+currentEffect=0
 
 
-
-#|              |    |             |    |                  |
 newHighScore=False
+
+#quit button
+quitButton=classes.Buttons(5, 5, 100, 50, const.RED, const.DARK_RED, "BACK", "none")
 
 #intro keys
 introKeys=[]
@@ -37,11 +40,7 @@ numKeys=len(noteNames)
 spacing=(const.WIDTH-const.WIDTH//(2*numKeys))//numKeys
 width=spacing*3//4
 
-#quit button
-quitButton=classes.Buttons(5, 5, 100, 50, const.RED, const.DARK_RED, "BACK", "none")
-
-
 #creating the keys for the intro screen
 for i in range (0,numKeys):
-    introKeys.append(classes.XyloKeys(noteNames[i], str(i+1), const.keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, noteNoises[i], True))
+    introKeys.append(classes.XyloKeys(noteNames[i], str(i+1), const.keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, noteNoises[i], "sounds", True))
     

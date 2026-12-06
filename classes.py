@@ -14,7 +14,7 @@ pygame.mixer.set_num_channels(16)
 
 # xylophone keys
 class XyloKeys:
-    def __init__(self, note, noteNum, noteKey, colour1, colour2, xPos, width, soundFile, intro=False):
+    def __init__(self, note, noteNum, noteKey, colour1, colour2, xPos, width, soundFile, folder="sounds", intro=False):
         #assigning inside variables to incoming variables
         self.note=note
         self.noteNum=noteNum
@@ -24,6 +24,7 @@ class XyloKeys:
         self.x=xPos
         self.width = width
         self.noise=soundFile
+        self.folder=folder
         self.intro=intro
 
         #variables that are constant for all keys
@@ -74,7 +75,7 @@ class XyloKeys:
             if not self.keyHit:
                 self.keyHitTime=pygame.time.get_ticks()
                 if self.intro:
-                    pygame.mixer.Sound(self.noise).play()
+                    pygame.mixer.Sound(self.folder+self.noise).play()
             self.keyHit=True
             self.colour=self.colour2
             self.pawY=self.y
@@ -114,7 +115,7 @@ class XyloKeys:
 
 
 class Bone:
-    def __init__(self, xPos, yPos, speed, width, time):
+    def __init__(self, xPos, yPos, speed, width, time, folder="sounds"):
         #variables
         self.x=xPos
         self.y=yPos
@@ -122,6 +123,8 @@ class Bone:
         self.width=width
         self.height=width/2
         self.timeToFall=time
+        self.folder=folder
+        self.noiseLabel=""
 
         self.notePosition=0
         self.noise=None
@@ -171,7 +174,8 @@ class Bone:
         self.hit=False
         self.dropTime=pygame.time.get_ticks()
         self.predictedLandTime=self.dropTime+self.timeToFall
-        self.noise=pygame.mixer.Sound(noise)
+        self.noiseLabel=noise
+        self.noise=pygame.mixer.Sound(self.folder+noise)
         self.noise.set_volume(volume)
         self.playedNote=False
 
@@ -183,9 +187,10 @@ class Bone:
 
 
 class Music:
-    def __init__ (self, musicFile):
+    def __init__ (self, musicFile, folder="sounds"):
 
         self.musicFile=musicFile
+        self.currentFolder=folder
         self.barNums=[]
         self.noteNums=[]
         self.noteOrder=[]
@@ -285,7 +290,7 @@ class Music:
                 bone.dropBone(self.positions[self.notePosition], sound, self.volumeOrder[i])
                 break
         if not self.foundBone:
-            bone=Bone(0, -100, self.boneSpeed, self.boneWidth, self.boneTime)
+            bone=Bone(0, -100, self.boneSpeed, self.boneWidth, self.boneTime, self.currentFolder)
             self.notePosition=self.noteNames.index(self.noteOrder[i][0])
             sound=const.xyloNoisesList[const.soundEffectOrder.index(self.noteOrder[i])]
             bone.dropBone(self.positions[self.notePosition], sound, self.volumeOrder[i])
