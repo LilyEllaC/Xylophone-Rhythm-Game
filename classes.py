@@ -10,15 +10,16 @@ import utilities as util
 
 #initiallizing the sound thing for pygame
 pygame.mixer.init()
-pygame.mixer.set_num_channels(16)
+pygame.mixer.set_num_channels(32)
 
 # xylophone keys
 class XyloKeys:
-    def __init__(self, note, noteNum, noteKey, colour1, colour2, xPos, width, soundFile, folder="sounds", intro=False):
+    def __init__(self, note, noteNum, noteKey, noteKey2, colour1, colour2, xPos, width, soundFile, folder="sounds", intro=False):
         #assigning inside variables to incoming variables
         self.note=note
         self.noteNum=noteNum
         self.key=noteKey
+        self.key2=noteKey2
         self.colour1=colour1
         self.colour2=colour2
         self.x=xPos
@@ -56,7 +57,7 @@ class XyloKeys:
         #drawing it to screen with an outline
         pygame.draw.rect(const.SCREEN, self.colour, self.rect)
         pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
-        util.toScreen2(self.note, self.noteNum, const.FONT40, const.BLACK, self.x+self.width//2, self.y+self.height//2)
+        util.toScreen2(self.note, self.noteNum+"/"+const.otherKeysNames[int(self.noteNum)-1], const.FONT40, const.BLACK, self.x+self.width//2, self.y+self.height//2)
 
         #paw image
         const.SCREEN.blit(self.paw, (self.x, self.pawY))
@@ -69,9 +70,9 @@ class XyloKeys:
 
     def hitKey(self):
         key=pygame.key.get_pressed()
-        self.keyHitTime=pygame.time.get_ticks()
+        #self.keyHitTime=pygame.time.get_ticks()
 
-        if key[self.key] or random.randint(0,10)==15:
+        if key[self.key] or key[self.key2] or random.randint(0,10)==15:
             if not self.keyHit:
                 self.keyHitTime=pygame.time.get_ticks()
                 if self.intro:
@@ -428,7 +429,7 @@ class Music:
         #saving the positions     
         for i in range (0,numKeys):
             self.positions.append(i*spacing+width//2-10)
-            self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), const.keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteNoises[i]))
+            self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), const.keys[i], const.otherKeys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteNoises[i]))
     
 
 class Buttons:

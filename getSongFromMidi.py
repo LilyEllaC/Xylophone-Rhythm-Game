@@ -54,7 +54,7 @@ def changeCSVtoTXT(fileName):
 
             #converting the times into bar number - eight note number
             #time is currently in 24th of a beat
-            time=int(time)/24
+            time=int(time)/192
             eighthNote=time%8
             barNum=(time-eighthNote)/8
             #checking if there are time gaps and fixing them

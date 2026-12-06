@@ -11,9 +11,10 @@ pygame.mixer.init()
 
 def showShop():
     const.SCREEN.fill(const.LIGHT_MAGENTA)
-    util.toScreen("Welcome to the shop!", const.FONT50, const.BLACK, const.WIDTH//2, 100)
-    util.toScreen2("You can buy sound modifiers here", "The currency is the number of perfects across all of the songs", const.FONT30, const.BLACK, const.WIDTH//2, 150)
-    util.toScreen2("Feel free to click on them to hear what they sound like", "To buy them, hold shift and press", const.FONT30, const.BLACK, const.WIDTH//2, 195)
+    util.toScreen("Welcome to the shop!", const.FONT50, const.BLACK, const.WIDTH//2, 70)
+    util.toScreen2("You can buy sound modifiers here", "The currency is the number of perfects across all of the songs", const.FONT30, const.BLACK, const.WIDTH//2, 120)
+    util.toScreen2("Feel free to click on them to hear what they sound like", "To buy them, hold shift and press", const.FONT30, const.BLACK, const.WIDTH//2, 160)
+    util.toScreen2("When playing or on the intro screen press space", "to switch between the effects you've bought", const.FONT30, const.BLACK, const.WIDTH//2, 200)
     util.toScreen("Current Balance: "+str(gVar.totalPerfect), const.FONT35, const.BLACK, const.WIDTH-150, 30)
 
     for button in gVar.shopButtons:

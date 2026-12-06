@@ -11,12 +11,18 @@ xyloKeys=[]
 
 #making buttons for the intro screen
 buttons=[]
-numButtons=3
-songs=["jingle_bells.txt", "carol_of_the_bells.txt", "sleigh_ride.txt"]
-songNames=["Jingle Bells", "Carol of the Bells", "Sleigh Ride"]
+songs=["jingle_bells.txt", "carol_of_the_bells.txt", "sleigh_ride.txt", "deck_halls.txt"]
+songNames=["Jingle Bells", "Carol of /the Bells", "Sleigh /Ride", "Deck /The Halls"]
+numButtons=len(songs)
 buttonWidth=130
 for i in range (0,numButtons):
-    buttons.append(classes.Buttons(const.WIDTH*(i+1)//(1+numButtons)-buttonWidth//2, const.HEIGHT//2, buttonWidth, 100, const.BLUE, const.DARK_BLUE, songNames[i], songs[i]))
+    if songNames[i].find("/")!=-1:
+        text1=songNames[i][:songNames[i].find("/")]
+        text2=songNames[i][songNames[i].find("/")+1:]
+    else:
+        text1=songNames[i]
+        text2=""
+    buttons.append(classes.Buttons(const.WIDTH*(i+1)//(1+numButtons)-buttonWidth//2, const.HEIGHT//2, buttonWidth, 100, const.BLUE, const.DARK_BLUE, text1, songs[i], text2))
 
 #sound effects
 currentEffect=0
@@ -47,7 +53,7 @@ width=spacing*3//4
 
 #creating the keys for the intro screen
 for i in range (0,numKeys):
-    introKeys.append(classes.XyloKeys(noteNames[i], str(i+1), const.keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, noteNoises[i], "sounds", True))
+    introKeys.append(classes.XyloKeys(noteNames[i], str(i+1), const.keys[i], const.otherKeys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, noteNoises[i], "sounds", True))
     
 #shop buttons
 numButtons=len(const.effectOptions)
