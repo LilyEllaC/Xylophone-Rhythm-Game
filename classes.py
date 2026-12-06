@@ -99,9 +99,11 @@ class XyloKeys:
         elif score<maxScore*3/4:
             self.scoreWord="great"
             self.wordColour=const.YELLOW
-        elif score<maxScore:
+        elif score<=maxScore:
             self.scoreWord="perfect!"
             self.wordColour=const.GREEN
+        else:
+            print("score: "+str(score)+"  maxScore: "+str(maxScore))
         
         self.timer=0.5
         self.placement=self.x+self.width/2+random.randint(-25, 25)

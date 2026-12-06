@@ -32,7 +32,7 @@ def showTitleScreen():
         gVar.spaceKeyDown=False
         
     #showing what sound effect is happening
-    util.toScreen("Mode: "+gVar.effectsBought[gVar.currentEffect], const.FONT20, const.BLACK, const.WIDTH-100, 20)
+    util.toScreen("Mode: "+gVar.effectNames[gVar.currentEffect], const.FONT20, const.BLACK, const.WIDTH-100, 20)
         
     #having xylophone keys to play with
     for key in gVar.introKeys:

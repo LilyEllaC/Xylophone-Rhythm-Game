@@ -28,17 +28,18 @@ def runGame():
         if not gVar.spaceKeyDown:
             gVar.spaceKeyDown=True
             gVar.currentEffect+=1
-            if gVar.currentEffect>len(const.effectOptions)-1:
+            if gVar.currentEffect>len(gVar.effectsBought)-1:
                 gVar.currentEffect=0
-            gVar.music.currentFolder=const.effectOptions[gVar.currentEffect]
+            gVar.music.currentFolder=gVar.effectsBought[gVar.currentEffect]
             for bone in gVar.music.bones:
-                bone.folder=const.effectOptions[gVar.currentEffect]
+                bone.folder=gVar.effectsBought[gVar.currentEffect]
                 bone.noise=pygame.mixer.Sound(bone.folder+bone.noiseLabel)
     else:
         gVar.spaceKeyDown=False
     
+    
     #showing what sound effect is happening
-    util.toScreen("Mode: "+const.effectOptions[gVar.currentEffect], const.FONT20, const.BLACK, const.WIDTH-100, 20)
+    util.toScreen("Mode: "+gVar.effectNames[gVar.currentEffect], const.FONT20, const.BLACK, const.WIDTH-100, 20)
     
     return gameState
 

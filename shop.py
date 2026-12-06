@@ -14,6 +14,7 @@ def showShop():
     util.toScreen("Welcome to the shop!", const.FONT50, const.BLACK, const.WIDTH//2, 100)
     util.toScreen2("You can buy sound modifiers here", "The currency is the number of perfects across all of the songs", const.FONT30, const.BLACK, const.WIDTH//2, 150)
     util.toScreen2("Feel free to click on them to hear what they sound like", "To buy them, hold shift and press", const.FONT30, const.BLACK, const.WIDTH//2, 195)
+    util.toScreen("Current Balance: "+str(gVar.totalPerfect), const.FONT35, const.BLACK, const.WIDTH-150, 30)
 
     for button in gVar.shopButtons:
         button.draw()
@@ -26,10 +27,10 @@ def checkPresses(event):
                 pygame.mixer.Sound(button.song+const.xyloNoisesList[random.randint(0, 19)]).play()
                 key=pygame.key.get_pressed()
                 #buying it
-                if gVar.totalPerfect>int(button.text2):
-                    print("enough money")
-                if (key[pygame.K_LSHIFT] or key[pygame.K_RSHIFT]) and gVar.totalPerfect>int(button.text2) and button.text2!="SOLD":
+                
+                if (key[pygame.K_LSHIFT] or key[pygame.K_RSHIFT]) and button.text2!="SOLD" and gVar.totalPerfect>int(button.text2):
                     gVar.effectsBought.append(button.song)
+                    gVar.effectNames.append(const.effectNames[const.effectOptions.index(button.song)])
                     gVar.totalPerfect-=int(button.text2)
                     button.text2="SOLD"
         #having a back button        

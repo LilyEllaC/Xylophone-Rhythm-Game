@@ -31,6 +31,8 @@ def showEnd():
     songNum=gVar.songs.index(gVar.music.musicFile)
     if gVar.music.numPerfect>gVar.numPerfects[songNum]:
         gVar.numPerfects[songNum]=gVar.music.numPerfect
+        for numPerfect in gVar.numPerfects:
+            gVar.totalPerfect+=numPerfect
     
 
 

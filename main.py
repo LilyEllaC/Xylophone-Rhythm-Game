@@ -15,7 +15,7 @@ import shop
 # pylint: disable=invalid-name
 pygame.init()
 running=True
-gameState="shop"
+gameState="intro"
 
 
 async def main():

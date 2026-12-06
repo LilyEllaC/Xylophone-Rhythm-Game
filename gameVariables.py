@@ -23,8 +23,10 @@ currentEffect=0
 
 
 newHighScore=False
-numPerfects=[0, 0, 0]
-totalPerfect=1000
+numPerfects=[]
+for i in range(0, len(songs)):
+    numPerfects.append(0)
+totalPerfect=0
 
 #quit button
 quitButton=classes.Buttons(5, 5, 100, 50, const.RED, const.DARK_RED, "BACK", "none")
@@ -63,3 +65,4 @@ for i in range(1, numButtons):
 
 
 effectsBought=["sounds"]
+effectNames=["Normal"]
