@@ -459,7 +459,10 @@ class Buttons:
         pygame.draw.rect(const.SCREEN, self.colour, self.rect)
         pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
         #words on the button
-        util.toScreen2(self.text, self.text2, const.FONT30, const.BLACK, self.x+self.width//2, self.y+self.height//2)
+        if self.text2!="":
+            util.toScreen2(self.text, self.text2, const.FONT30, const.BLACK, self.x+self.width//2, self.y+self.height//2)
+        else:
+            util.toScreen(self.text, const.FONT30, const.BLACK, self.x+self.width//2, self.y+self.height//2)
         #checking if the mouse is over it
         self.update()
 

@@ -1,0 +1,39 @@
+"""Showing the screen for the player to buy fun sound effects"""
+import random
+import pygame
+import constants as const
+import utilities as util
+import gameVariables as gVar
+
+pygame.mixer.init()
+# pylint: disable=no-member
+# pylint: disable=invalid-name
+
+def showShop():
+    const.SCREEN.fill(const.LIGHT_MAGENTA)
+    util.toScreen("Welcome to the shop!", const.FONT50, const.BLACK, const.WIDTH//2, 100)
+    util.toScreen2("You can buy sound modifiers here", "The currency is the number of perfects across all of the songs", const.FONT30, const.BLACK, const.WIDTH//2, 150)
+    util.toScreen2("Feel free to click on them to hear what they sound like", "To buy them, hold shift and press", const.FONT30, const.BLACK, const.WIDTH//2, 195)
+
+    for button in gVar.shopButtons:
+        button.draw()
+    gVar.quitButton.draw()
+
+def checkPresses(event):
+    if event.type==pygame.MOUSEBUTTONDOWN:
+        for button in gVar.shopButtons:
+            if button.hoveredOver:
+                pygame.mixer.Sound(button.song+const.xyloNoisesList[random.randint(0, 19)]).play()
+                key=pygame.key.get_pressed()
+                #buying it
+                if gVar.totalPerfect>int(button.text2):
+                    print("enough money")
+                if (key[pygame.K_LSHIFT] or key[pygame.K_RSHIFT]) and gVar.totalPerfect>int(button.text2) and button.text2!="SOLD":
+                    gVar.effectsBought.append(button.song)
+                    gVar.totalPerfect-=int(button.text2)
+                    button.text2="SOLD"
+        #having a back button        
+        if gVar.quitButton.hoveredOver:
+            return "intro"
+
+    return "shop"

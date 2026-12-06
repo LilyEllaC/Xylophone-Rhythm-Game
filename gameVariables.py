@@ -23,9 +23,12 @@ currentEffect=0
 
 
 newHighScore=False
+numPerfects=[0, 0, 0]
+totalPerfect=1000
 
 #quit button
 quitButton=classes.Buttons(5, 5, 100, 50, const.RED, const.DARK_RED, "BACK", "none")
+shopButton=classes.Buttons(const.WIDTH-105, 35, 100, 50, const.BLUE, const.DARK_BLUE, "SHOP", "none")
 
 #intro keys
 introKeys=[]
@@ -44,3 +47,19 @@ width=spacing*3//4
 for i in range (0,numKeys):
     introKeys.append(classes.XyloKeys(noteNames[i], str(i+1), const.keys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, noteNoises[i], "sounds", True))
     
+#shop buttons
+numButtons=len(const.effectOptions)
+buttonsSize=const.WIDTH//6
+buttonsXs=[const.WIDTH//5-(buttonsSize//2), const.WIDTH*2//5-(buttonsSize//2), const.WIDTH*3//5-(buttonsSize//2), const.WIDTH*4//5-(buttonsSize//2)]
+buttonsXs=[const.WIDTH//4-(buttonsSize//2), const.WIDTH*2//4-(buttonsSize//2), const.WIDTH*3//4-(buttonsSize//2)]
+buttonsYs=[const.HEIGHT//3+30, const.HEIGHT*2//3]
+shopButtons=[]
+yValue=0
+
+for i in range(1, numButtons):
+    if i==4:
+        yValue=1
+    shopButtons.append(classes.Buttons(buttonsXs[i%3], buttonsYs[yValue], buttonsSize, buttonsSize, const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[2*i+1], const.effectNames[i], const.effectOptions[i], "40"))
+
+
+effectsBought=["sounds"]

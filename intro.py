@@ -18,10 +18,27 @@ def showTitleScreen():
     #having a button
     for button in gVar.buttons:
         button.draw()
-
+    #adjusting the sound for intro
+    key=pygame.key.get_pressed()
+    if key[pygame.K_SPACE]:
+        if not gVar.spaceKeyDown:
+            gVar.spaceKeyDown=True
+            gVar.currentEffect+=1
+            if gVar.currentEffect>len(gVar.effectsBought)-1:
+                gVar.currentEffect=0
+            for key in gVar.introKeys:
+                key.folder=gVar.effectsBought[gVar.currentEffect]
+    else:
+        gVar.spaceKeyDown=False
+        
+    #showing what sound effect is happening
+    util.toScreen("Mode: "+gVar.effectsBought[gVar.currentEffect], const.FONT20, const.BLACK, const.WIDTH-100, 20)
+        
     #having xylophone keys to play with
     for key in gVar.introKeys:
         key.draw()
+    #shop button
+    gVar.shopButton.draw()
 
 def checkPresses(event, gameState):
     if event.type==pygame.MOUSEBUTTONDOWN:
@@ -30,5 +47,8 @@ def checkPresses(event, gameState):
                 gameState="game"
                 gVar.music=classes.Music(button.song)
                 gVar.xyloKeys=gVar.music.xyloKeys
-
+        #having a shop button        
+        if gVar.shopButton.hoveredOver:
+            return "shop"
+        
     return gameState

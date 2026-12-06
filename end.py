@@ -26,6 +26,11 @@ def showEnd():
             if button.song==gVar.music.musicFile:
                 button.text2="Score: "+str(round(gVar.music.score,2))
                 break
+    #updating the number of perfects on the song
+    #checking which song it is
+    songNum=gVar.songs.index(gVar.music.musicFile)
+    if gVar.music.numPerfect>gVar.numPerfects[songNum]:
+        gVar.numPerfects[songNum]=gVar.music.numPerfect
     
 
 
@@ -36,6 +41,8 @@ def showEnd():
     #having a button
     for button in gVar.buttons:
         button.draw()
+    gVar.quitButton.draw()
+    gVar.shopButton.draw()
 
 
 def checkPresses(event):
@@ -50,5 +57,11 @@ def checkPresses(event):
                 gVar.newHighScore=False
                 print("returning to playing")
                 return "game"
+        #having a back button        
+        if gVar.quitButton.hoveredOver:
+            return "intro"
+        #having a shop button        
+        if gVar.shopButton.hoveredOver:
+            return "shop"
 
     return "done"

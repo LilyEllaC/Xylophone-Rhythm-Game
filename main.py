@@ -7,7 +7,7 @@ import utilities as util
 import gameplay
 import intro
 import end
-
+import shop
 
 
 # important stuff
@@ -15,7 +15,7 @@ import end
 # pylint: disable=invalid-name
 pygame.init()
 running=True
-gameState="intro"
+gameState="shop"
 
 
 async def main():
@@ -33,6 +33,9 @@ async def main():
                 gameState=gameplay.checkPresses(event)
             elif gameState=="done":
                 gameState=end.checkPresses(event)
+            elif gameState=="shop":
+                gameState=shop.checkPresses(event)
+
 
         #playing the game
         if gameState=="game":
@@ -41,6 +44,8 @@ async def main():
             intro.showTitleScreen()
         elif gameState=="done":
             end.showEnd()
+        elif gameState=="shop":
+            shop.showShop()
         else: #error checking
             util.toScreen("ERROR", const.FONT200, const.BLACK, const.WIDTH//2, const.HEIGHT//2)
 
