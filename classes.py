@@ -433,7 +433,7 @@ class Music:
     
 
 class Buttons:
-    def __init__(self, x, y, width, height, colourNorm, colourHovered, text1, song, text2=""):
+    def __init__(self, x, y, width, height, colourNorm, colourHovered, text1, song, text2="", wantsOutline=True):
         self.x=x
         self.y=y
         self.width=width
@@ -446,6 +446,7 @@ class Buttons:
         self.text2=text2
         self.song=song
         self.rect=(x, y, width, height)
+        self.outline=wantsOutline
 
 
     def update(self):
@@ -460,7 +461,8 @@ class Buttons:
 
     def draw(self):
         pygame.draw.rect(const.SCREEN, self.colour, self.rect)
-        pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
+        if self.outline:
+            pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
         #words on the button
         if self.text2!="":
             util.toScreen2(self.text, self.text2, const.FONT30, const.BLACK, self.x+self.width//2, self.y+self.height//2)

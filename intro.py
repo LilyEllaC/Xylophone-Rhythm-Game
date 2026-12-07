@@ -13,7 +13,7 @@ import gameVariables as gVar
 
 def showTitleScreen():
     const.SCREEN.blit(const.BACKGROUND, (0,0))
-    util.toScreen2("Xylophone",  "Rhythm Game", const.FONT150, const.BLACK, const.WIDTH//2, 130)
+    util.toScreen2("Xylobone",  "Rhythm Game", const.FONT150, const.BLACK, const.WIDTH//2, 130)
 
     #having a button
     for button in gVar.buttons:

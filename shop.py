@@ -20,6 +20,7 @@ def showShop():
     for button in gVar.shopButtons:
         button.draw()
     gVar.quitButton.draw()
+    gVar.cheatButton.draw()
 
 def checkPresses(event):
     if event.type==pygame.MOUSEBUTTONDOWN:
@@ -37,5 +38,8 @@ def checkPresses(event):
         #having a back button        
         if gVar.quitButton.hoveredOver:
             return "intro"
+        #cheating
+        if gVar.cheatButton.hoveredOver:
+            gVar.totalPerfect+=100
 
     return "shop"
