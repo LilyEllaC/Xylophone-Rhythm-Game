@@ -11,8 +11,8 @@ xyloKeys=[]
 
 #making buttons for the intro screen
 buttons=[]
-songs=["jingle_bells.txt", "carol_of_the_bells.txt", "sleigh_ride.txt", "deck_halls.txt"]
-songNames=["Jingle Bells", "Carol of /the Bells", "Sleigh /Ride", "Deck /The Halls"]
+songs=["jingle_bells.txt", "rudolph_the_rednosed_reindeer.txt"]
+songNames=["Jingle Bells", "Rudolph"]
 numButtons=len(songs)
 buttonWidth=130
 for i in range (0,numButtons):

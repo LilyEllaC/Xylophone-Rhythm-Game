@@ -28,7 +28,7 @@ print("noises"+str(len(xyloNoisesList))+   "names"+str(len(soundEffectOrder)))
 #xyloNoisesList=["music/lowC.wav", "music/lowD.wav", "music/lowEb.wav", "music/lowEb.wav", "music/lowF.wav", "music/lowG.wav",  "music/lowAb.wav", "music/lowA.wav", "music/lowBb.wav", "music/lowBb.wav", "music/highC.wav", "music/highD.wav", "music/highEb.wav", "music/highEb.wav", "music/highF.wav", "music/highF.wav", "music/highF.wav"]
 #soundEffectOrder=["C4", "D4", "Eb4", "E4", "F4", "G4", "Ab5", "A5", "Bb5", "B5", "C5", "D5", "Eb5", "E5", "F5", "G5", "A6"]
 effectOptions=["sounds", "barks", "foods", "humanBarks", "meows", "rubberChickens", "squeakyToys"]
-effectNames=["Normal", "Barking", "Food Dish", "Human Barking", "Human Meow", "Rubber Chicken", "Squeaky Toys"]
+effectNames=["Normal", "Dog Barking", "Food Dish", "Barking", "Human Meow", "Chicken", "Squeaky Toys"]
 
 #dealing with the keys
 keys=[pygame.K_1, pygame.K_2, pygame.K_3, pygame.K_4, pygame.K_5, pygame.K_6, pygame.K_7, pygame.K_8, pygame.K_9]
