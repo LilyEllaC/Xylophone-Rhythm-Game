@@ -18,6 +18,8 @@ def showTitleScreen():
     #having a button
     for button in gVar.buttons:
         button.draw()
+    for button in gVar.buttonsPerfect:
+        button.draw()
     #adjusting the sound for intro
     key=pygame.key.get_pressed()
     if key[pygame.K_SPACE]:
@@ -46,6 +48,12 @@ def checkPresses(event, gameState):
             if button.hoveredOver:
                 gameState="game"
                 gVar.music=classes.Music(button.song)
+                gVar.xyloKeys=gVar.music.xyloKeys
+        for button in gVar.buttonsPerfect:
+            if button.hoveredOver:  
+                gameState="game"
+                gVar.music=classes.Music(button.song)
+                gVar.music.playPerfect=True
                 gVar.xyloKeys=gVar.music.xyloKeys
         #having a shop button        
         if gVar.shopButton.hoveredOver:

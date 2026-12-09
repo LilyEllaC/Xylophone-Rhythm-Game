@@ -30,7 +30,7 @@ def checkPresses(event):
                 key=pygame.key.get_pressed()
                 #buying it
                 
-                if (key[pygame.K_LSHIFT] or key[pygame.K_RSHIFT]) and button.text2!="SOLD" and gVar.totalPerfect>int(button.text2):
+                if (key[pygame.K_LSHIFT] or key[pygame.K_RSHIFT]) and button.text2!="SOLD" and gVar.totalPerfect>=int(button.text2):
                     gVar.effectsBought.append(button.song)
                     gVar.effectNames.append(const.effectNames[const.effectOptions.index(button.song)])
                     gVar.totalPerfect-=int(button.text2)

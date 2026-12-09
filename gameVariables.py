@@ -11,6 +11,7 @@ xyloKeys=[]
 
 #making buttons for the intro screen
 buttons=[]
+buttonsPerfect=[]
 songs=["jingle_bells.txt", "rudolph_the_rednosed_reindeer.txt", "carol_of_the_bells.txt"]
 songNames=["Jingle Bells", "Rudolph", "Carol of /the Bells"]
 numButtons=len(songs)
@@ -22,7 +23,9 @@ for i in range (0,numButtons):
     else:
         text1=songNames[i]
         text2=""
-    buttons.append(classes.Buttons(const.WIDTH*(i+1)//(1+numButtons)-buttonWidth//2, const.HEIGHT//2, buttonWidth, 100, const.BLUE, const.DARK_BLUE, text1, songs[i], text2))
+    buttons.append(classes.Buttons(const.WIDTH*(i+1)//(1+numButtons)-buttonWidth//2, const.HEIGHT//2-60, buttonWidth, 100, const.BLUE, const.DARK_BLUE, text1, songs[i], text2))
+    buttonsPerfect.append(classes.Buttons(const.WIDTH*(i+1)//(1+numButtons)-buttonWidth//2, const.HEIGHT//2+45, buttonWidth, 50, const.BLUE, const.DARK_BLUE, "Perfect", songs[i], "Example"))
+
 
 #sound effects
 currentEffect=0

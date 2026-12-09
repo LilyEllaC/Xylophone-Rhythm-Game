@@ -34,6 +34,7 @@ class XyloKeys:
         self.y=const.HEIGHT-(self.height+55)
         self.keyHitTime=-100
         self.keyHit=False
+        self.timer=0
 
         #actual rectangle shape
         self.rect=pygame.Rect(self.x, self.y, self.width, self.height)
@@ -80,11 +81,17 @@ class XyloKeys:
             self.keyHit=True
             self.colour=self.colour2
             self.pawY=self.y
-            
         else:
             self.keyHit=False
             self.colour=self.colour1
             self.pawY=self.y+self.height
+
+        #for playing it perfectly
+        if self.timer>0:
+            self.timer-=1/const.CLOCK.get_fps()
+            self.colour=self.colour2
+            self.pawY=self.y
+
 
     def sayScore(self, score, maxScore):
         #error checking and creating the variables
@@ -152,6 +159,7 @@ class Bone:
         self.rect=self.image.get_rect()
         
     def draw(self, time):
+        print("drawing")
         const.SCREEN.blit(self.image, (self.x, self.y))
         #hitbox
         #pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
@@ -210,6 +218,7 @@ class Music:
         self.noteNoises=[]
         self.getMusic()
         
+        self.playPerfect=False
 
         #time stuff
         self.time=pygame.time.get_ticks()
@@ -269,8 +278,10 @@ class Music:
                 if barNum==self.currentBarNum:
                     if self.noteNums[i]==self.halfBeatNum:
                         print(self.noteOrder[i])
-                        if self.noteOrder[i]=="DONE":
+                        if self.noteOrder[i]=="DONE" and not self.playPerfect:
                             return "done"
+                        if self.noteOrder[i]=="DONE" and self.playPerfect:
+                            return "intro"
                         self.dropTheBone(self.bones, i)
                     
 
@@ -302,79 +313,82 @@ class Music:
         self.foundBone=False
 
     def boneStuff(self):
-        #showing the score and streak
-        util.toScreen("Score: "+str(round(self.score, 2)), const.FONT30, const.BLACK, const.WIDTH-100, 100)
-        if self.streak>0:
-            self.maxStreak=len(self.noteOrder)-1
-            util.toScreen("x "+str(round(1+0.05*self.streak, 2)), const.FONT30, const.STREAK_COLOURS[round((self.streak/self.maxStreak)/(self.maxStreak/self.maxStreak)*len(const.STREAK_COLOURS))-1], const.WIDTH-50, 120)
-        #checking on all of the bones
-        for bone in self.bones:
+        if self.playPerfect:
+            self.playPerfectly()
+        else:
+            #showing the score and streak
+            util.toScreen("Score: "+str(round(self.score, 2)), const.FONT30, const.BLACK, const.WIDTH-100, 100)
+            if self.streak>0:
+                self.maxStreak=len(self.noteOrder)-1
+                util.toScreen("x "+str(round(1+0.05*self.streak, 2)), const.FONT30, const.STREAK_COLOURS[round((self.streak/self.maxStreak)/(self.maxStreak/self.maxStreak)*len(const.STREAK_COLOURS))-1], const.WIDTH-50, 120)
+            #checking on all of the bones
+            for bone in self.bones:
 
-            #calculating movement speed
-            timeDifference=self.time-self.previousTime
+                #calculating movement speed
+                timeDifference=self.time-self.previousTime
 
-            #drawing
-            bone.draw(timeDifference)
+                #drawing
+                bone.draw(timeDifference)
 
-    
-            #checking if they hit
-            if bone.y>bone.relatedKey.y-bone.height and bone.notCollided:
-                bone.hitTime=pygame.time.get_ticks()
-                bone.notCollided=False
-                bone.image=bone.imageGlowing
-                #checking if the times are close
-                timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
+        
+                #checking if they hit
+                if bone.y>bone.relatedKey.y-bone.height and bone.notCollided:
+                    bone.hitTime=pygame.time.get_ticks()
+                    bone.notCollided=False
+                    bone.image=bone.imageGlowing
+                    #checking if the times are close
+                    timeDifference=bone.hitTime-bone.relatedKey.keyHitTime
 
-                #giving the score if they hit too early
-                if timeDifference<self.quarter:
-                    #print("fast")
-                    thisScore=(self.quarter-timeDifference)/100
-                    #streak
-                    self.streak+=1
-                    if self.streak>self.highestStreak: 
-                        self.highestStreak=self.streak
-                    self.numHit+=1
-                    if thisScore>(self.quarter/100)*3/4: 
-                        self.numPerfect+=1
-                    self.score+=thisScore*(1+0.05*self.streak)
-                    bone.adjust()
-                    bone.hit=True
-                    bone.relatedKey.sayScore(thisScore, self.quarter/100)
-            #check for too slow
-            else:
-                if pygame.time.get_ticks()-bone.hitTime>self.quarter and not bone.notCollided:
-                    bone.image=bone.imagePlain
+                    #giving the score if they hit too early
+                    if timeDifference<self.quarter:
+                        #print("fast")
+                        thisScore=(self.quarter-timeDifference)/100
+                        #streak
+                        self.streak+=1
+                        if self.streak>self.highestStreak: 
+                            self.highestStreak=self.streak
+                        self.numHit+=1
+                        if thisScore>(self.quarter/100)*3/4: 
+                            self.numPerfect+=1
+                        self.score+=thisScore*(1+0.05*self.streak)
+                        bone.adjust()
+                        bone.hit=True
+                        bone.relatedKey.sayScore(thisScore, self.quarter/100)
+                #check for too slow
+                else:
+                    if pygame.time.get_ticks()-bone.hitTime>self.quarter and not bone.notCollided:
+                        bone.image=bone.imagePlain
+                        self.streak=0
+                        bone.adjust()
+                        bone.relatedKey.sayScore(-200, self.quarter/100)
+                #check for slightly slower
+                if bone.y>bone.relatedKey.y-bone.height and bone.y<bone.relatedKey.y+bone.height+2:
+                    timeDifference=bone.relatedKey.keyHitTime-bone.hitTime
+                    if timeDifference<self.quarter and timeDifference>0:
+                        #print("slow")
+                        thisScore=(self.quarter-timeDifference)/100
+                        #streak stuff
+                        self.streak+=1
+                        if self.streak>self.highestStreak: 
+                            self.highestStreak=self.streak
+                        self.numHit+=1
+                        if thisScore>(self.quarter/100)*3/4: 
+                            self.numPerfect+=1
+                        self.score+=thisScore*(1+0.05*self.streak)
+                        bone.adjust()
+                        bone.hit=True
+                        bone.relatedKey.sayScore(thisScore, self.quarter/100)
+                #just in case something is weird
+                elif bone.y>bone.relatedKey.y+bone.height*2:
+                    print("error")
                     self.streak=0
-                    bone.adjust()
                     bone.relatedKey.sayScore(-200, self.quarter/100)
-            #check for slightly slower
-            if bone.y>bone.relatedKey.y-bone.height and bone.y<bone.relatedKey.y+bone.height+2:
-                timeDifference=bone.relatedKey.keyHitTime-bone.hitTime
-                if timeDifference<self.quarter and timeDifference>0:
-                    #print("slow")
-                    thisScore=(self.quarter-timeDifference)/100
-                    #streak stuff
-                    self.streak+=1
-                    if self.streak>self.highestStreak: 
-                        self.highestStreak=self.streak
-                    self.numHit+=1
-                    if thisScore>(self.quarter/100)*3/4: 
-                        self.numPerfect+=1
-                    self.score+=thisScore*(1+0.05*self.streak)
                     bone.adjust()
-                    bone.hit=True
-                    bone.relatedKey.sayScore(thisScore, self.quarter/100)
-            #just in case something is weird
-            elif bone.y>bone.relatedKey.y+bone.height*2:
-                print("error")
-                self.streak=0
-                bone.relatedKey.sayScore(-200, self.quarter/100)
-                bone.adjust()
-            #if current time-hit time>mistake time and it hasn't played the note yet and it was hit
-            if self.time-bone.hitTime>self.quarter and not bone.playedNote and bone.hit:
-                bone.noise.play()
-                bone.playedNote=True
-                print("playing sound")
+                #if current time-hit time>mistake time and it hasn't played the note yet and it was hit
+                if self.time-bone.hitTime>self.quarter and not bone.playedNote and bone.hit:
+                    bone.noise.play()
+                    bone.playedNote=True
+                    print("playing sound")
                     
     def getMusic(self):
         self.music=[]
@@ -431,6 +445,33 @@ class Music:
             self.positions.append(i*spacing+width//2-10)
             self.xyloKeys.append(XyloKeys(self.noteNames[i], str(i+1), const.keys[i], const.otherKeys[i], const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[i*2+1], i*spacing+width//2, width, self.noteNoises[i]))
     
+    def playPerfectly(self):
+        util.toScreen("Score: "+str(round(self.score, 2)), const.FONT30, const.BLACK, const.WIDTH-100, 100)
+        if self.streak>0:
+            self.maxStreak=len(self.noteOrder)-1
+            util.toScreen("x "+str(round(1+0.05*self.streak, 2)), const.FONT30, const.STREAK_COLOURS[round((self.streak/self.maxStreak)/(self.maxStreak/self.maxStreak)*len(const.STREAK_COLOURS))-1], const.WIDTH-50, 120)
+        for bone in self.bones:
+            #checking if they hit
+            timeDifference=self.time-self.previousTime
+            bone.draw(timeDifference)
+            if bone.y>bone.relatedKey.y-bone.height:
+                bone.hitTime=pygame.time.get_ticks()
+                bone.notCollided=False
+                bone.image=bone.imageGlowing
+                thisScore=(self.quarter)/100
+                #streak
+                self.streak+=1
+                self.numHit+=1
+                self.score+=thisScore*(1+0.05*self.streak)
+                bone.adjust()
+                bone.hit=True
+                bone.relatedKey.timer=0.07
+                bone.relatedKey.sayScore(thisScore, self.quarter/100)
+                bone.noise.play()
+
+
+    
+
 
 class Buttons:
     def __init__(self, x, y, width, height, colourNorm, colourHovered, text1, song, text2="", wantsOutline=True):
