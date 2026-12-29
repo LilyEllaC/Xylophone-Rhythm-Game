@@ -171,7 +171,6 @@ class Bone:
     def move(self, time):
         #moving 495 pixels in 3 seconds
         self.y+=self.speed*time
-        print(str(self.speed)+"time: "+str(time))
         self.rect.y=self.y
         self.rect.x=self.x
         

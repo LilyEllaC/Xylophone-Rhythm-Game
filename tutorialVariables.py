@@ -15,9 +15,10 @@ tutorialRect=(const.WIDTH//2-tutorWidth//2, const.HEIGHT//2-tutorHeight//2, tuto
 tButtonWidth=150
 tButtonHeight=100
 tutorialButton=classes.Buttons(const.WIDTH//2-tButtonWidth//2, const.HEIGHT//2+60, tButtonWidth, tButtonHeight, const.RED, const.DARK_RED, "Play", "tutorial_music.txt", "Tutorial")
-nextButton=classes.ImagedButtons(0, 0, 34, 62, "nextButton.svg", "nextButtonHovered.svg")
+nextButton=classes.ImagedButtons(0, 0, 62, 34, "nextButton.svg", "nextButtonHovered.svg")
 exitButton=classes.ImagedButtons(const.WIDTH//2+180, const.HEIGHT//2-170, 50, 50, "exitButton.svg", "exitButtonHovered.svg")
 textBox=pygame.image.load("textBox.svg")
+nextButtonPressed=False
 
 music=None
 xyloKeys=[]
@@ -31,17 +32,19 @@ currentEffect=0
 popUp=False
 #just started
 justStarted=True
-startingText=["Keep your eyes on the bones as they falls down the page"]
+startingText=["Keep your eyes on the bones as they fall down the page"]
 startWidth=700
 startHeight=100
 textBoxStart=pygame.transform.scale(textBox, (startWidth, startHeight))
+startHappened=False
 
 #The first bone
 firstBone=True
 firstBoneText=["Once the bone has starting glowing", "you must press the related key on your keyboard", "in this case, press either the '4' key or the 'F' key"]
-boneWidth=300
-boneHeight=100
+boneWidth=600
+boneHeight=150
 textBoxBone=pygame.transform.scale(textBox, (boneWidth, boneHeight))
+boneHappened=False
 
 #After Success
 firstSuccess=True
@@ -49,6 +52,7 @@ successText=["When you succeed in hitting a bone a word will appear.", "It will 
 successWidth=300
 successHeight=50
 textBoxSuccess=pygame.transform.scale(textBox, (successWidth, successHeight))
+successHappened=False
 
 #Streak more than 1.05x
 firstStreak=True
@@ -56,6 +60,7 @@ streakText=["If you succeed in hitting it in time your streak will increase", "H
 streakWidth=300
 streakHeight=50
 textBoxStreak=pygame.transform.scale(textBox, (streakWidth, streakHeight))
+streakHappened=False
 
 #First Done Screen
 firstDoneScreen=True
@@ -63,6 +68,7 @@ doneText=["Congratulations on finishing the tutorial song!", "This shows you you
 doneWidth=300
 doneHeight=50
 textBoxDone=pygame.transform.scale(textBox, (doneWidth, doneHeight))
+doneHappened=False
 
 #first time in the shop
 firstShopTime=True
@@ -70,6 +76,8 @@ shopText=["The xylophone sound effect might get a little boring", "so here's a f
 shopWidth=300
 shopHeight=50
 textBoxShop=pygame.transform.scale(textBox, (shopWidth, shopHeight))
+shopHappened=False
+
 
 #first time after having bought something from the shop
 firstBoughtSound=True
@@ -77,6 +85,7 @@ boughtSoundText=["Now that you've bought some sound effects click space to flip 
 soundWidth=300
 soundHeight=50
 textBoxSound=pygame.transform.scale(textBox, (soundWidth, soundHeight))
+soundHappened=False
 
 
 newHighScore=False
