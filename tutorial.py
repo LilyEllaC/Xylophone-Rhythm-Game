@@ -20,12 +20,32 @@ def playTutorial():
     #drawing the quit button
     tVar.quitButton.draw()
 
-    #time counting
-    gameState=tVar.music.whenToDrop()
-    tVar.music.boneStuff()
+    if tVar.popUp:
+        showPopUp("hello", 100, 500, (100, 500, 100, 100))
+        for bone in tVar.music.bones:
+            bone.draw(0)
+        
+    else:
+        #time counting
+        gameState=tVar.music.whenToDrop()
+        tVar.music.boneStuff()
+
+    checkForPopUp()
     
-    
-    return gameState
+
+def showPopUp(words, x, y, rect):
+    pygame.draw.rect(const.SCREEN, const.WHITE, rect)
+    pygame.draw.rect(const.SCREEN, const.BLACK, rect, 5)
+    util.toScreen(words, const.FONT30, const.BLACK, x, y)
+
+    tVar.exitButton.draw()
+
+def checkForPopUp():
+    if tVar.firstBone:
+        for bone in tVar.music.bones:
+            if bone.y>bone.relatedKey.y-bone.height:
+                tVar.firstBone=False
+                tVar.popUp=True
 
 
 def checkPresses(event):
@@ -33,5 +53,8 @@ def checkPresses(event):
         
         if tVar.quitButton.hoveredOver:
             return "intro"
+        if tVar.exitButton.hoveredOver:
+            tVar.popUp=False
+            tVar.music.time=pygame.time.get_ticks()
                 
-    return "game"
+    return "tutorial"

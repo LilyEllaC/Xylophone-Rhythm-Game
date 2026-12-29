@@ -71,7 +71,8 @@ def checkPresses(event, gameState):
                 gVar.xyloKeys=gVar.music.xyloKeys
         if tVar.tutorialButton.hoveredOver:
             gameState="tutorial"
-            tVar.music=classes.Music(button.song)
+            tVar.music=classes.Music(tVar.tutorialButton.song)
+            tVar.music.playPerfect=False
             tVar.xyloKeys=tVar.music.xyloKeys
         #exiting tutorial
         if tVar.exitButton.hoveredOver:

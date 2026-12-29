@@ -14,12 +14,15 @@ tutorHeight=400
 tutorialRect=(const.WIDTH//2-tutorWidth//2, const.HEIGHT//2-tutorHeight//2, tutorWidth, tutorHeight)
 tButtonWidth=150
 tButtonHeight=100
-tutorialButton=classes.Buttons(const.WIDTH//2-tButtonWidth//2, const.HEIGHT//2+60, tButtonWidth, tButtonHeight, const.RED, const.DARK_RED, "Play", "tutorial_song.txt", "Tutorial")
+tutorialButton=classes.Buttons(const.WIDTH//2-tButtonWidth//2, const.HEIGHT//2+60, tButtonWidth, tButtonHeight, const.RED, const.DARK_RED, "Play", "tutorial_music.txt", "Tutorial")
 
 exitButton=classes.ImagedButtons(const.WIDTH//2+180, const.HEIGHT//2-170, 50, "exitButton.svg", "exitButtonHovered.svg")
 
 music=None
 xyloKeys=[]
+
+popUp=False
+firstBone=True
 
 #sound effects
 currentEffect=0

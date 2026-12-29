@@ -34,7 +34,7 @@ class XyloKeys:
         self.y=const.HEIGHT-(self.height+55)
         self.keyHitTime=-100
         self.keyHit=False
-        self.timer=0
+        self.timerPerfect=0
 
         #actual rectangle shape
         self.rect=pygame.Rect(self.x, self.y, self.width, self.height)
@@ -87,10 +87,11 @@ class XyloKeys:
             self.pawY=self.y+self.height
 
         #for playing it perfectly
-        if self.timer>0:
-            self.timer-=1/const.CLOCK.get_fps()
+        if self.timerPerfect>0:
+            self.timerPerfect-=1/const.CLOCK.get_fps()
             self.colour=self.colour2
             self.pawY=self.y
+            print("playing perfectly")
 
 
     def sayScore(self, score, maxScore):
@@ -170,6 +171,7 @@ class Bone:
     def move(self, time):
         #moving 495 pixels in 3 seconds
         self.y+=self.speed*time
+        print(str(self.speed)+"time: "+str(time))
         self.rect.y=self.y
         self.rect.x=self.x
         
@@ -266,6 +268,7 @@ class Music:
         #(self.time)%self.msPerHalfBeat<40 isn't working cause it is hitting the right time on the inbetween numbers
         #dealing with the release time in frames
         self.frameNum+=1
+        #making sure that the current frames per half beat isn't 0
         if int(const.CLOCK.get_fps()/((self.tempo/60)*2))!=0: #it is at the start apparently
             self.framesPerHalfBeat=int(const.CLOCK.get_fps()/((self.tempo/60)*2))
         #check if it is a frame where stuff is happening
@@ -464,7 +467,7 @@ class Music:
                 self.score+=thisScore*(1+0.05*self.streak)
                 bone.adjust()
                 bone.hit=True
-                bone.relatedKey.timer=0.07
+                bone.relatedKey.timerPerfect=0.07
                 bone.relatedKey.sayScore(thisScore, self.quarter/100)
                 bone.noise.play()
 

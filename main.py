@@ -36,6 +36,8 @@ async def main():
                 gameState=end.checkPresses(event)
             elif gameState=="shop":
                 gameState=shop.checkPresses(event)
+            elif gameState=="tutorial":
+                gameState=tutorial.checkPresses(event)
 
 
         #playing the game
