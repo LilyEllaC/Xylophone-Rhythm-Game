@@ -67,14 +67,14 @@ buttonsSize=const.WIDTH//6
 buttonsXs=[const.WIDTH//5-(buttonsSize//2), const.WIDTH*2//5-(buttonsSize//2), const.WIDTH*3//5-(buttonsSize//2), const.WIDTH*4//5-(buttonsSize//2)]
 buttonsXs=[const.WIDTH//4-(buttonsSize//2), const.WIDTH*2//4-(buttonsSize//2), const.WIDTH*3//4-(buttonsSize//2)]
 buttonsYs=[const.HEIGHT//3+30, const.HEIGHT*2//3]
+soundCosts=[0, 10, 20, 30, 40, 50, 60, 70]
 shopButtons=[]
 yValue=0
 
 for i in range(1, numButtons):
     if i==4:
         yValue=1
-    shopButtons.append(classes.Buttons(buttonsXs[i%3], buttonsYs[yValue], buttonsSize, buttonsSize, const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[2*i+1], const.effectNames[i], const.effectOptions[i], "40"))
-
+    shopButtons.append(classes.Buttons(buttonsXs[i%3], buttonsYs[yValue], buttonsSize, buttonsSize, const.COLOUROPTIONS[i*2], const.COLOUROPTIONS[2*i+1], const.effectNames[i], const.effectOptions[i], str(soundCosts[i])))
 
 effectsBought=["sounds"]
 effectNames=["Normal"]

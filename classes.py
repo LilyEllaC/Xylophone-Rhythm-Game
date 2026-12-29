@@ -516,15 +516,16 @@ class Buttons:
 
 
 class ImagedButtons:
-    def __init__(self, x, y, size, imageNorm, imageHovered,):
+    def __init__(self, x, y, width, height, imageNorm, imageHovered):
         self.x=x
         self.y=y
-        self.size=size
+        self.width=width
+        self.height=height
         self.hoveredOver=False
         image=pygame.image.load(imageHovered)
-        self.imageHovered=pygame.transform.scale(image, (size, size))
+        self.imageHovered=pygame.transform.scale(image, (width, height))
         image=pygame.image.load(imageNorm)
-        self.imageNormal=pygame.transform.scale(image, (size, size))
+        self.imageNormal=pygame.transform.scale(image, (width, height))
         self.image=self.imageNormal
 
         self.rect=self.image.get_rect()
@@ -534,7 +535,7 @@ class ImagedButtons:
     def update(self):
         #checking if te mouse is hovered over it
         mouseX, mouseY=pygame.mouse.get_pos()
-        if mouseX>self.x and mouseX<self.x+self.size and mouseY>self.y and mouseY<self.y+self.size:
+        if mouseX>self.x and mouseX<self.x+self.width and mouseY>self.y and mouseY<self.y+self.height:
             self.image=self.imageHovered
             self.hoveredOver=True
         else:
