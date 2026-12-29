@@ -6,6 +6,7 @@ import utilities as util
 import constants as const
 import classes
 import gameVariables as gVar
+import tutorialVariables as tVar
 
 # pylint: disable=no-member
 # pylint: disable=invalid-name
@@ -42,6 +43,19 @@ def showTitleScreen():
     #shop button
     gVar.shopButton.draw()
 
+    if not tVar.tutorialPlayed:
+        showTutorialPrompt()
+
+
+def showTutorialPrompt():
+    pygame.draw.rect(const.SCREEN, const.WHITE, tVar.tutorialRect)
+    pygame.draw.rect(const.SCREEN, const.BLACK, tVar.tutorialRect, 15)
+    util.toScreen2("Hi! Before you start playing", "do you want to try the tutorial?", const.FONT40, const.BLACK, const.WIDTH//2, const.HEIGHT//2-60)
+    util.toScreen2("You can figure it out without one,", "but I recommend trying.", const.FONT40, const.BLACK, const.WIDTH//2, const.HEIGHT//2)
+
+    tVar.tutorialButton.draw()
+    tVar.exitButton.draw()
+
 def checkPresses(event, gameState):
     if event.type==pygame.MOUSEBUTTONDOWN:
         for button in gVar.buttons:
@@ -55,6 +69,13 @@ def checkPresses(event, gameState):
                 gVar.music=classes.Music(button.song)
                 gVar.music.playPerfect=True
                 gVar.xyloKeys=gVar.music.xyloKeys
+        if tVar.tutorialButton.hoveredOver:
+            gameState="tutorial"
+            tVar.music=classes.Music(button.song)
+            tVar.xyloKeys=tVar.music.xyloKeys
+        #exiting tutorial
+        if tVar.exitButton.hoveredOver:
+            tVar.tutorialPlayed=True
         #having a shop button        
         if gVar.shopButton.hoveredOver:
             return "shop"

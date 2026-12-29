@@ -6,6 +6,7 @@ import constants as const
 import utilities as util
 import gameplay
 import intro
+import tutorial
 import end
 import shop
 
@@ -46,6 +47,8 @@ async def main():
             end.showEnd()
         elif gameState=="shop":
             shop.showShop()
+        elif gameState=="tutorial":
+            tutorial.playTutorial()
         else: #error checking
             util.toScreen("ERROR", const.FONT200, const.BLACK, const.WIDTH//2, const.HEIGHT//2)
 

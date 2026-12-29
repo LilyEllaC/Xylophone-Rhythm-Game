@@ -17,6 +17,7 @@ def showShop():
     util.toScreen2("When playing or on the intro screen press space", "to switch between the effects you've bought", const.FONT30, const.BLACK, const.WIDTH//2, 200)
     util.toScreen("Current Balance: "+str(gVar.totalPerfect), const.FONT35, const.BLACK, const.WIDTH-150, 30)
 
+    #going through all of the buttons and drawing them
     for button in gVar.shopButtons:
         button.draw()
     gVar.quitButton.draw()

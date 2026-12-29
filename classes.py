@@ -159,7 +159,6 @@ class Bone:
         self.rect=self.image.get_rect()
         
     def draw(self, time):
-        print("drawing")
         const.SCREEN.blit(self.image, (self.x, self.y))
         #hitbox
         #pygame.draw.rect(const.SCREEN, const.BLACK, self.rect, 5)
@@ -513,3 +512,32 @@ class Buttons:
         self.update()
 
 
+class ImagedButtons:
+    def __init__(self, x, y, size, imageNorm, imageHovered,):
+        self.x=x
+        self.y=y
+        self.size=size
+        self.hoveredOver=False
+        image=pygame.image.load(imageHovered)
+        self.imageHovered=pygame.transform.scale(image, (size, size))
+        image=pygame.image.load(imageNorm)
+        self.imageNormal=pygame.transform.scale(image, (size, size))
+        self.image=self.imageNormal
+
+        self.rect=self.image.get_rect()
+        self.rect.x=self.x
+        self.rect.y=self.y
+
+    def update(self):
+        #checking if te mouse is hovered over it
+        mouseX, mouseY=pygame.mouse.get_pos()
+        if mouseX>self.x and mouseX<self.x+self.size and mouseY>self.y and mouseY<self.y+self.size:
+            self.image=self.imageHovered
+            self.hoveredOver=True
+        else:
+            self.image=self.imageNormal
+            self.hoveredOver=False
+
+    def draw(self):
+        const.SCREEN.blit(self.image, (self.x, self.y))
+        self.update()
