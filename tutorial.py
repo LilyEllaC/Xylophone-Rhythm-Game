@@ -26,12 +26,17 @@ def playTutorial():
             tVar.popUp=False
             tVar.firstBone=False 
             tVar.timePaused+=pygame.time.get_ticks()-tVar.pauseStarted
+        
 
 
     #pop up stuff
     checkForPopUp()
     showPopUps()
     if tVar.popUp:
+        #having people either click enter to go to the next tutorial step
+        key=pygame.key.get_pressed()
+        if key[pygame.K_RETURN]:
+            tVar.nextButtonPressed=True
         #print("pop-up")
         for bone in tVar.music.bones:
             bone.draw(0)
@@ -40,6 +45,15 @@ def playTutorial():
             #keeping a counter of how long the game was paused
             tVar.timePaused+=pygame.time.get_ticks()-tVar.pauseStarted
             print("pop up done")
+            #stopping actually showing it
+            if tVar.startHappened:
+                tVar.justStarted=False
+            if tVar.boneHappened:
+                tVar.firstBone=False
+            if tVar.streakHappened:
+                tVar.firstStreak=False
+            if tVar.successHappened:
+                tVar.firstSuccess=False
         tVar.nextButton.draw()
 
         #showing the score and streak manually because of the function its in
@@ -54,11 +68,11 @@ def playTutorial():
         gameState=tVar.music.whenToDrop()
         tVar.music.boneStuff()
         if gameState=="done":
-            return "done"
+            return "doneTutorial"
         
     return "tutorial"
 
-    
+
 def showPopUps():
     if tVar.startHappened and tVar.justStarted:
         startingPopUp()
@@ -157,15 +171,6 @@ def checkPresses(event):
             tVar.popUp=False
             
         if tVar.nextButton.hoveredOver:
-            if tVar.startHappened:
-                tVar.justStarted=False
-                print("Became false")
-            if tVar.boneHappened:
-                tVar.firstBone=False
-            if tVar.streakHappened:
-                tVar.firstStreak=False
-            if tVar.successHappened:
-                tVar.firstSuccess=False
             tVar.nextButtonPressed=True
 
   

@@ -9,6 +9,7 @@ import intro
 import tutorial
 import end
 import shop
+import tutorialEnd
 
 
 # important stuff
@@ -39,6 +40,8 @@ async def main():
                 gameState=shop.checkPresses(event)
             elif gameState=="tutorial":
                 gameState=tutorial.checkPresses(event)
+            elif gameState=="doneTutorial":
+                gameState=tutorialEnd.checkPresses(event)
 
 
         #playing the game
@@ -53,6 +56,8 @@ async def main():
             shop.showShop()
         elif gameState=="tutorial":
             gameState=tutorial.playTutorial()
+        elif gameState=="doneTutorial":
+            tutorialEnd.showEnd()
         else: #error checking
             util.toScreen("ERROR", const.FONT200, const.BLACK, const.WIDTH//2, const.HEIGHT//2)
 
