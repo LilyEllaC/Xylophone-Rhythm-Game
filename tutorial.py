@@ -11,7 +11,6 @@ import tutorialVariables as tVar
 
 def playTutorial():
     const.SCREEN.fill(const.LIGHT_BLUE)
-    util.toScreen("Tutorial", const.FONT40, const.BLACK, const.WIDTH//2, const.HEIGHT//2)
 
 
     #drawing the keys
@@ -41,20 +40,28 @@ def playTutorial():
             #keeping a counter of how long the game was paused
             tVar.timePaused+=pygame.time.get_ticks()-tVar.pauseStarted
             print("pop up done")
-        tVar
         tVar.nextButton.draw()
+
+        #showing the score and streak manually because of the function its in
+        util.toScreen("Score: "+str(round(tVar.music.score, 2)), const.FONT30, const.BLACK, const.WIDTH-100, 30)
+        if tVar.music.streak>0:
+            tVar.music.maxStreak=len(tVar.music.noteOrder)-1
+            util.toScreen("x "+str(round(1+0.05*tVar.music.streak, 2)), const.FONT30, const.STREAK_COLOURS[round((tVar.music.streak/tVar.music.maxStreak)/(tVar.music.maxStreak/tVar.music.maxStreak)*len(const.STREAK_COLOURS))-1], const.WIDTH-50, 50)
+
         
     else:
         #time counting
         gameState=tVar.music.whenToDrop()
         tVar.music.boneStuff()
-    
+        if gameState=="done":
+            return "done"
+        
+    return "tutorial"
 
     
 def showPopUps():
     if tVar.startHappened and tVar.justStarted:
         startingPopUp()
-        print("start")
     if tVar.boneHappened and tVar.firstBone:
         bonePopUp()
     if tVar.successHappened and tVar.firstSuccess:
@@ -104,7 +111,6 @@ def startingPopUp():
     tVar.nextButton.y=y+60
 
 def bonePopUp():
-    print("first bone")
     tVar.nextButtonPressed=False
     x=250
     y=220
@@ -116,31 +122,32 @@ def bonePopUp():
     tVar.nextButton.y=y+20
     
 def successPopUp():
-    print("successful hit")
     tVar.nextButtonPressed=False
-    x=const.WIDTH//2
-    y=400
+    x=300
+    y=160
     const.SCREEN.blit(tVar.textBoxSuccess, (x, y))
-    util.toScreen(tVar.successText[0], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2-40)
-    util.toScreen(tVar.successText[1], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2)
-    util.toScreen(tVar.successText[2], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2+40)
+    util.toScreen(tVar.successText[0], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2-60)
+    util.toScreen(tVar.successText[1], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2-20)
+    util.toScreen(tVar.successText[2], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2+20)
+    util.toScreen(tVar.successText[3], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2+60)
+    tVar.nextButton.x=x+tVar.boneWidth-110
+    tVar.nextButton.y=y+100
 
     #stopping the text from going away
     for key in tVar.xyloKeys:
         if key.timer>0:
             key.timer=0.7
-   
-    
+      
 def streakPopUp():
-    print("streak!")
     tVar.nextButtonPressed=False
-    x=700
-    y=100
+    x=180
+    y=80
     const.SCREEN.blit(tVar.textBoxStreak, (x, y))
     util.toScreen(tVar.streakText[0], const.FONT35, const.BLACK, x+tVar.streakWidth//2, y+tVar.streakHeight//2-40)
     util.toScreen(tVar.streakText[1], const.FONT35, const.BLACK, x+tVar.streakWidth//2, y+tVar.streakHeight//2)
     util.toScreen(tVar.streakText[2], const.FONT35, const.BLACK, x+tVar.streakWidth//2, y+tVar.streakHeight//2+40)
-
+    tVar.nextButton.x=x+tVar.streakWidth-80
+    tVar.nextButton.y=y+60
 
 def checkPresses(event):
     if event.type==pygame.MOUSEBUTTONDOWN:

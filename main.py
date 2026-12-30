@@ -30,6 +30,7 @@ async def main():
                 running=False
             if gameState=="intro":
                 gameState=intro.checkPresses(event, gameState)
+                print("real gameState: "+gameState)
             elif gameState=="game":
                 gameState=gameplay.checkPresses(event)
             elif gameState=="done":
@@ -41,6 +42,7 @@ async def main():
 
 
         #playing the game
+        print("actual real gamestate? "+gameState)
         if gameState=="game":
             gameState=gameplay.runGame()
         elif gameState=="intro":
@@ -50,7 +52,7 @@ async def main():
         elif gameState=="shop":
             shop.showShop()
         elif gameState=="tutorial":
-            tutorial.playTutorial()
+            gameState=tutorial.playTutorial()
         else: #error checking
             util.toScreen("ERROR", const.FONT200, const.BLACK, const.WIDTH//2, const.HEIGHT//2)
 

@@ -48,17 +48,17 @@ boneHappened=False
 
 #After Success
 firstSuccess=True
-successText=["When you succeed in hitting a bone a word will appear.", "It will be either 'perfect!', 'great' or 'ok' depending on how fast you were", "If you fail to hit it in time it will say 'miss :('"]
-successWidth=300
-successHeight=50
+successText=["When you succeed a word will appear.", "It will be either 'perfect!', 'great' or 'ok'", "depending on how fast you were", "If you fail to hit it in time it will say 'miss :('"]
+successWidth=570
+successHeight=200
 textBoxSuccess=pygame.transform.scale(textBox, (successWidth, successHeight))
 successHappened=False
 
 #Streak more than 1.05x
 firstStreak=True
 streakText=["If you succeed in hitting it in time your streak will increase", "However if you miss one it goes back to 0.", "A higher streak means more points so try to keep it"]
-streakWidth=300
-streakHeight=50
+streakWidth=720
+streakHeight=150
 textBoxStreak=pygame.transform.scale(textBox, (streakWidth, streakHeight))
 streakHappened=False
 

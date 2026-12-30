@@ -58,6 +58,14 @@ def showTutorialPrompt():
 
 def checkPresses(event, gameState):
     if event.type==pygame.MOUSEBUTTONDOWN:
+        if tVar.tutorialButton.hoveredOver:
+            gameState="tutorial"
+            tVar.music=classes.Music(tVar.tutorialButton.song)
+            tVar.music.playPerfect=False
+            tVar.xyloKeys=tVar.music.xyloKeys
+            #because the tutorial button is on top, its weird
+            print("tutorial")
+            return gameState
         for button in gVar.buttons:
             if button.hoveredOver:
                 gameState="game"
@@ -69,11 +77,7 @@ def checkPresses(event, gameState):
                 gVar.music=classes.Music(button.song)
                 gVar.music.playPerfect=True
                 gVar.xyloKeys=gVar.music.xyloKeys
-        if tVar.tutorialButton.hoveredOver:
-            gameState="tutorial"
-            tVar.music=classes.Music(tVar.tutorialButton.song)
-            tVar.music.playPerfect=False
-            tVar.xyloKeys=tVar.music.xyloKeys
+        
         #exiting tutorial
         if tVar.exitButton.hoveredOver:
             tVar.tutorialPlayed=True
