@@ -31,7 +31,6 @@ async def main():
                 running=False
             if gameState=="intro":
                 gameState=intro.checkPresses(event, gameState)
-                print("real gameState: "+gameState)
             elif gameState=="game":
                 gameState=gameplay.checkPresses(event)
             elif gameState=="done":

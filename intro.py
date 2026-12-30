@@ -63,8 +63,10 @@ def checkPresses(event, gameState):
             tVar.music=classes.Music(tVar.tutorialButton.song)
             tVar.music.playPerfect=False
             tVar.xyloKeys=tVar.music.xyloKeys
+            tVar.tutorialPlayed=True
             #because the tutorial button is on top, its weird
             print("tutorial")
+            
             return gameState
         for button in gVar.buttons:
             if button.hoveredOver:

@@ -57,4 +57,4 @@ def checkPresses(event):
         if gVar.shopButton.hoveredOver:
             return "shop"
 
-    return "done"
+    return "doneTutorial"
