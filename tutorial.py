@@ -26,54 +26,71 @@ def playTutorial():
         if key[pygame.K_4] or key[pygame.K_f]:
             tVar.popUp=False
             tVar.firstBone=False 
+            tVar.timePaused+=pygame.time.get_ticks()-tVar.pauseStarted
+
 
     #pop up stuff
     checkForPopUp()
+    showPopUps()
     if tVar.popUp:
+        #print("pop-up")
         for bone in tVar.music.bones:
             bone.draw(0)
         if tVar.nextButtonPressed:
             tVar.popUp=False
+            #keeping a counter of how long the game was paused
+            tVar.timePaused+=pygame.time.get_ticks()-tVar.pauseStarted
             print("pop up done")
-
+        tVar
         tVar.nextButton.draw()
         
     else:
         #time counting
         gameState=tVar.music.whenToDrop()
         tVar.music.boneStuff()
+    
 
     
+def showPopUps():
+    if tVar.startHappened and tVar.justStarted:
+        startingPopUp()
+        print("start")
+    if tVar.boneHappened and tVar.firstBone:
+        bonePopUp()
+    if tVar.successHappened and tVar.firstSuccess:
+        successPopUp()
+    if tVar.streakHappened and tVar.firstStreak:
+        streakPopUp()
     
 
 def checkForPopUp():
     #starting
-    if tVar.justStarted:
+    if tVar.justStarted and not tVar.startHappened:
         for bone in tVar.music.bones:
             if bone.y>30:
                 tVar.popUp=True
                 tVar.startHappened=True
-                startingPopUp()
+                tVar.pauseStarted=pygame.time.get_ticks()
     #first bone
-    if tVar.firstBone:
+    if tVar.firstBone and not tVar.boneHappened:
         for bone in tVar.music.bones:
             if bone.y>bone.relatedKey.y-bone.height:
                 tVar.popUp=True
                 tVar.boneHappened=True
-                bonePopUp()
+                tVar.pauseStarted=pygame.time.get_ticks()
     #success
-    if tVar.firstSuccess:
+    if tVar.firstSuccess and not tVar.successHappened:
         for key in tVar.music.xyloKeys:
             if key.scoreWord!="miss :(" and key.scoreWord!="hunh?":
                 tVar.popUp=True
+                tVar.pauseStarted=pygame.time.get_ticks()
                 tVar.successHappened=True
-                successPopUp()
     #streak
-    if tVar.firstStreak:
+    if not tVar.streakHappened and tVar.firstStreak:
         if tVar.music.streak>1.05:
             tVar.popUp=True
             tVar.streakHappened=True
-            streakPopUp()
+            tVar.pauseStarted=pygame.time.get_ticks()
 
 
 #the actual pop-up stuff
@@ -107,6 +124,11 @@ def successPopUp():
     util.toScreen(tVar.successText[0], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2-40)
     util.toScreen(tVar.successText[1], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2)
     util.toScreen(tVar.successText[2], const.FONT35, const.BLACK, x+tVar.successWidth//2, y+tVar.successHeight//2+40)
+
+    #stopping the text from going away
+    for key in tVar.xyloKeys:
+        if key.timer>0:
+            key.timer=0.7
    
     
 def streakPopUp():
@@ -126,7 +148,7 @@ def checkPresses(event):
             return "intro"
         if tVar.exitButton.hoveredOver:
             tVar.popUp=False
-            tVar.music.time=pygame.time.get_ticks()
+            
         if tVar.nextButton.hoveredOver:
             if tVar.startHappened:
                 tVar.justStarted=False

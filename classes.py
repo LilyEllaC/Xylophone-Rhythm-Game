@@ -71,11 +71,10 @@ class XyloKeys:
 
     def hitKey(self):
         key=pygame.key.get_pressed()
-        #self.keyHitTime=pygame.time.get_ticks()
 
         if key[self.key] or key[self.key2] or random.randint(0,10)==15:
             if not self.keyHit:
-                self.keyHitTime=pygame.time.get_ticks()
+                self.keyHitTime=util.getTime()
                 if self.intro:
                     pygame.mixer.Sound(self.folder+self.noise).play()
             self.keyHit=True
@@ -183,7 +182,7 @@ class Bone:
         self.rect.x=self.x
         self.rect.y=self.y
         self.hit=False
-        self.dropTime=pygame.time.get_ticks()
+        self.dropTime=util.getTime()
         self.predictedLandTime=self.dropTime+self.timeToFall
         self.noiseLabel=noise
         self.noise=pygame.mixer.Sound(self.folder+noise)
@@ -221,7 +220,7 @@ class Music:
         self.playPerfect=False
 
         #time stuff
-        self.time=pygame.time.get_ticks()
+        self.time=util.getTime()
         self.previousTime=0
         self.currentBarNum=1
         self.halfBeatNum=1
@@ -263,7 +262,7 @@ class Music:
     def whenToDrop(self):
         #check if the current time is a beat
         self.previousTime=self.time
-        self.time=pygame.time.get_ticks()
+        self.time=util.getTime()
         #(self.time)%self.msPerHalfBeat<40 isn't working cause it is hitting the right time on the inbetween numbers
         #dealing with the release time in frames
         self.frameNum+=1
@@ -334,7 +333,7 @@ class Music:
         
                 #checking if they hit
                 if bone.y>bone.relatedKey.y-bone.height and bone.notCollided:
-                    bone.hitTime=pygame.time.get_ticks()
+                    bone.hitTime=util.getTime()
                     bone.notCollided=False
                     bone.image=bone.imageGlowing
                     #checking if the times are close
@@ -357,7 +356,7 @@ class Music:
                         bone.relatedKey.sayScore(thisScore, self.quarter/100)
                 #check for too slow
                 else:
-                    if pygame.time.get_ticks()-bone.hitTime>self.quarter and not bone.notCollided:
+                    if util.getTime()-bone.hitTime>self.quarter and not bone.notCollided:
                         bone.image=bone.imagePlain
                         self.streak=0
                         bone.adjust()
@@ -456,7 +455,7 @@ class Music:
             timeDifference=self.time-self.previousTime
             bone.draw(timeDifference)
             if bone.y>bone.relatedKey.y-bone.height:
-                bone.hitTime=pygame.time.get_ticks()
+                bone.hitTime=util.getTime()
                 bone.notCollided=False
                 bone.image=bone.imageGlowing
                 thisScore=(self.quarter)/100

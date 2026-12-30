@@ -97,4 +97,6 @@ quitButton=classes.Buttons(5, 5, 100, 50, const.RED, const.DARK_RED, "BACK", "no
 shopButton=classes.Buttons(const.WIDTH-105, 35, 100, 50, const.BLUE, const.DARK_BLUE, "SHOP", "none")
 cheatButton=classes.Buttons(const.WIDTH-5, const.HEIGHT-5, 100, 50, const.LIGHT_MAGENTA, const.MAGENTA, "", "", "", False)
 
-
+#
+timePaused=0
+pauseStarted=None

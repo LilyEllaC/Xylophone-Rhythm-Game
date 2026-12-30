@@ -1,6 +1,9 @@
 """Commonly used basic functions such a putting to the screen"""
 
 import constants as const
+import pygame
+import tutorialVariables as tVar
+
 # pylint: disable=invalid-name
 
 
@@ -39,3 +42,14 @@ def pushToFile(score, fileName):
     #actually replacing the words
     with open(fileName, 'w') as file:
         file.writelines(lines)
+
+
+#pausing cause it is so stupid
+def getTime():
+    if tVar.popUp:
+        time=tVar.pauseStarted-tVar.timePaused
+    else:
+        time=pygame.time.get_ticks()
+        time-=tVar.timePaused
+
+    return time
