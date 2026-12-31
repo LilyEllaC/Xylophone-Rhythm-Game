@@ -31,7 +31,7 @@ def showShop():
 #generic popUp
 def popUp(x, y, width, height, textBox, texts, locations, buttonX, buttonY):
     tVar.nextButtonPressed=False
-    const.SCREEN.blit(tVar.textBox, (x, y))
+    const.SCREEN.blit(textBox, (x, y))
     for i, text in enumerate(texts):
         util.toScreen(text, const.FONT35, const.BLACK, x+width//2, y+height//2+locations[i])
 
