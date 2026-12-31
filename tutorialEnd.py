@@ -33,9 +33,38 @@ def showEnd():
     #having a button
     for button in gVar.buttons:
         button.draw()
-    tVar.quitButton.draw()
-    tVar.shopButton.draw()
+    gVar.quitButton.draw()
+    gVar.shopButton.draw()
 
+    #tutorial stuff
+    if not tVar.nextButtonPressed and not tVar.doneHappened:
+        popUp1()
+    elif not tVar.doneHappened:
+        popUp2()
+
+
+
+def popUp1():
+    tVar.nextButtonPressed=False
+    x=200
+    y=400
+    const.SCREEN.blit(tVar.textBoxDone1, (x, y))
+    util.toScreen(tVar.doneText[0], const.FONT35, const.BLACK, x+tVar.doneWidth//2, y+tVar.doneHeight//2-30)
+    util.toScreen(tVar.doneText[1], const.FONT35, const.BLACK, x+tVar.doneWidth//2, y+tVar.doneHeight//2)
+    util.toScreen(tVar.doneText[2], const.FONT35, const.BLACK, x+tVar.doneWidth//2, y+tVar.doneHeight//2+30)
+    tVar.nextButton.x=x+tVar.doneWidth-70
+    tVar.nextButton.y=y+80
+    tVar.nextButton.draw()
+
+def popUp2():
+    x=580
+    y=100
+    const.SCREEN.blit(tVar.textBoxDone2, (x, y))
+    util.toScreen(tVar.doneText[3], const.FONT35, const.BLACK, x+tVar.doneWidth2//2, y+tVar.doneHeight2//2-25)
+    util.toScreen(tVar.doneText[4], const.FONT35, const.BLACK, x+tVar.doneWidth2//2, y+tVar.doneHeight2//2+5)
+    tVar.nextButton.x=x+tVar.doneWidth2-70
+    tVar.nextButton.y=y+70
+    tVar.nextButton.draw()
 
 #presses
 def checkPresses(event):
@@ -49,12 +78,21 @@ def checkPresses(event):
                 #resetting the fact the the most recent play was a new high score
                 gVar.newHighScore=False
                 print("returning to playing")
+                tVar.doneHappened=True
                 return "game"
         #having a back button        
         if gVar.quitButton.hoveredOver:
+            tVar.doneHappened=True
             return "intro"
         #having a shop button        
         if gVar.shopButton.hoveredOver:
+            tVar.doneHappened=True
+            print("shop")
             return "shop"
+        #next button
+        if tVar.nextButton.hoveredOver:
+            if tVar.nextButtonPressed:
+                tVar.doneHappened=True
+            tVar.nextButtonPressed=True
 
     return "doneTutorial"

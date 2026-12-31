@@ -67,7 +67,7 @@ buttonsSize=const.WIDTH//6
 buttonsXs=[const.WIDTH//5-(buttonsSize//2), const.WIDTH*2//5-(buttonsSize//2), const.WIDTH*3//5-(buttonsSize//2), const.WIDTH*4//5-(buttonsSize//2)]
 buttonsXs=[const.WIDTH//4-(buttonsSize//2), const.WIDTH*2//4-(buttonsSize//2), const.WIDTH*3//4-(buttonsSize//2)]
 buttonsYs=[const.HEIGHT//3+30, const.HEIGHT*2//3]
-soundCosts=[0, 10, 20, 30, 40, 50, 60, 70]
+soundCosts=[0, 10, 20, 0, 40, 50, 30]
 shopButtons=[]
 yValue=0
 

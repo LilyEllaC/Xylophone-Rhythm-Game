@@ -64,10 +64,13 @@ streakHappened=False
 
 #First Done Screen
 firstDoneScreen=True
-doneText=["Congratulations on finishing the tutorial song!", "This shows you your final score as well as some stats", "Click on the shop button to continue the tutorial"]
-doneWidth=300
-doneHeight=50
-textBoxDone=pygame.transform.scale(textBox, (doneWidth, doneHeight))
+doneText=["Congratulations on finishing", "the tutorial song! This shows you your", "final score as well as some stats", "Click on the shop button", "to continue the tutorial"]
+doneWidth=520
+doneHeight=130
+textBoxDone1=pygame.transform.scale(textBox, (doneWidth, doneHeight))
+doneWidth2=320
+doneHeight2=120
+textBoxDone2=pygame.transform.scale(textBox, (doneWidth2, doneHeight2))
 doneHappened=False
 
 #first time in the shop

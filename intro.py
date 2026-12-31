@@ -59,7 +59,7 @@ def showTutorialPrompt():
 def checkPresses(event, gameState):
     if event.type==pygame.MOUSEBUTTONDOWN:
         if tVar.tutorialButton.hoveredOver:
-            gameState="tutorial"
+            gameState="doneTutorial"
             tVar.music=classes.Music(tVar.tutorialButton.song)
             tVar.music.playPerfect=False
             tVar.xyloKeys=tVar.music.xyloKeys

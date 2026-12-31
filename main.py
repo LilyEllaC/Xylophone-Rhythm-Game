@@ -41,10 +41,10 @@ async def main():
                 gameState=tutorial.checkPresses(event)
             elif gameState=="doneTutorial":
                 gameState=tutorialEnd.checkPresses(event)
+               # print("shop? "+gameState)
 
 
         #playing the game
-        print("actual real gamestate? "+gameState)
         if gameState=="game":
             gameState=gameplay.runGame()
         elif gameState=="intro":
