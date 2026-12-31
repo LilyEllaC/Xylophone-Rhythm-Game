@@ -22,8 +22,7 @@ def showEnd():
         util.pushToFile(str(round(tVar.music.score,2)), tVar.music.musicFile)
         tVar.newHighScore=True
         print("high SCORE!!!!!!!")
-    #updating the number of perfects on the song
-    gVar.totalPerfect+=tVar.music.numPerfect
+    
 
 
     if tVar.newHighScore:

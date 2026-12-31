@@ -151,16 +151,66 @@ buttonYs=[shopY1+60, shopY2+110, shopY3+70, shopY4+100, shopY5+75]
 
 #first time after having bought something from the shop
 firstBoughtSound=True
-boughtSoundText=["Now that you've bought some sound effects click space to flip through them", "It'll show up over here which one you are using", "Now you can play this xylophone or start an actual level to hear them"]
-soundWidth=300
-soundHeight=50
-textBoxSound=pygame.transform.scale(textBox, (soundWidth, soundHeight))
 soundHappened=False
+
+#the different texts
+soundText1=["Now that you've bought some sound effects", "click space to flip through them"]
+soundX1=300
+soundY1=400
+soundWidth1=300
+soundHeight1=80
+textBoxSound1=pygame.transform.scale(textBox, (soundWidth1, soundHeight1))
+soundLocations1=[]
+for i in range(len(soundText1)):
+    num=i*30-(len(soundText1)-1)*15
+    soundLocations1.append(num)
+buttonX1=soundX1+soundWidth1-80
+buttonY1=soundY1+80
+
+#showing where to see it
+soundText2=["It'll show up over here which one you are using"]
+soundX2=600
+soundY2=50
+soundWidth2=300
+soundHeight2=50
+textBoxSound2=pygame.transform.scale(textBox, (soundWidth2, soundHeight2))
+soundLocations2=[]
+for i in range(len(soundText2)):
+    num=i*30-(len(soundText2)-1)*15
+    soundLocations2.append(num)
+buttonX2=soundX2+soundWidth2-80
+buttonY2=soundY2+80
+
+#telling them to play
+soundText3=["Now you can play this xylophone or", "start an actual level to hear them", "Have fun!"]
+soundX3=400
+soundY3=200
+soundWidth3=300
+soundHeight3=130
+textBoxSound3=pygame.transform.scale(textBox, (soundWidth3, soundHeight3))
+soundLocations3=[]
+for i in range(len(soundText3)):
+    num=i*30-(len(soundText3)-1)*15
+    soundLocations3.append(num)
+buttonX3=soundX3+soundWidth3-80
+buttonY3=soundY3+80
+
+soundsHappened=[False, False, False]
+
+xs2=[soundX1, soundX2, soundX3]
+ys2=[soundY1, soundY2, soundY3]
+widths2=[soundWidth1, soundWidth2, soundWidth3]
+heights2=[soundHeight1, soundHeight2, soundHeight3]
+textBoxes2=[textBoxSound1, textBoxSound2, textBoxSound3]
+texts2=[soundText1, soundText2, soundText3]
+locations2=[soundLocations1, soundLocations2, soundLocations3]
+buttonXs2=[buttonX1, buttonX2, buttonX3]
+buttonYs2=[buttonY1, buttonY2, buttonY3]
+
 
 
 newHighScore=False
 numPerfects=[]
-
 
 #quit button
 quitButton=classes.Buttons(5, 5, 100, 50, const.RED, const.DARK_RED, "BACK", "none")

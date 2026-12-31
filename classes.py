@@ -317,7 +317,7 @@ class Music:
             self.playPerfectly()
         else:
             #showing the score and streak
-            util.toScreen("Score: "+str(round(self.score, 2)), const.FONT30, const.BLACK, const.WIDTH-100, 30)
+            util.toScreen("Score: "+str(round(self.score, 2)), const.FONT30, const.BLACK, const.WIDTH-100, 40)
             if self.streak>0:
                 self.maxStreak=len(self.noteOrder)-1
                 util.toScreen("x "+str(round(1+0.05*self.streak, 2)), const.FONT30, const.STREAK_COLOURS[round((self.streak/self.maxStreak)/(self.maxStreak/self.maxStreak)*len(const.STREAK_COLOURS))-1], const.WIDTH-50, 50)

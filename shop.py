@@ -23,6 +23,8 @@ def showShop():
         button.draw()
     gVar.quitButton.draw()
     gVar.cheatButton.draw()
+
+    #having the pop-ups
     for i,hasHappened in enumerate(tVar.shopsHappened):
         if not hasHappened:
             popUp(tVar.xs[i], tVar.ys[i], tVar.widths[i], tVar.heights[i], tVar.textBoxes[i], tVar.texts[i], tVar.locations[i], tVar.buttonXs[i], tVar.buttonYs[i])

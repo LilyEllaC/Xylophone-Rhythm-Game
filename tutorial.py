@@ -4,6 +4,7 @@ import classes
 import utilities as util
 import constants as const
 import tutorialVariables as tVar
+import gameVariables as gVar
 
 # pylint: disable=no-member
 # pylint: disable=invalid-name
@@ -37,27 +38,15 @@ def playTutorial():
         key=pygame.key.get_pressed()
         if key[pygame.K_RETURN]:
             tVar.nextButtonPressed=True
+            print("next")
         #print("pop-up")
         for bone in tVar.music.bones:
             bone.draw(0)
-        if tVar.nextButtonPressed:
-            tVar.popUp=False
-            #keeping a counter of how long the game was paused
-            tVar.timePaused+=pygame.time.get_ticks()-tVar.pauseStarted
-            print("pop up done")
-            #stopping actually showing it
-            if tVar.startHappened:
-                tVar.justStarted=False
-            if tVar.boneHappened:
-                tVar.firstBone=False
-            if tVar.streakHappened:
-                tVar.firstStreak=False
-            if tVar.successHappened:
-                tVar.firstSuccess=False
+        
         tVar.nextButton.draw()
 
         #showing the score and streak manually because of the function its in
-        util.toScreen("Score: "+str(round(tVar.music.score, 2)), const.FONT30, const.BLACK, const.WIDTH-100, 30)
+        util.toScreen("Score: "+str(round(tVar.music.score, 2)), const.FONT30, const.BLACK, const.WIDTH-100, 40)
         if tVar.music.streak>0:
             tVar.music.maxStreak=len(tVar.music.noteOrder)-1
             util.toScreen("x "+str(round(1+0.05*tVar.music.streak, 2)), const.FONT30, const.STREAK_COLOURS[round((tVar.music.streak/tVar.music.maxStreak)/(tVar.music.maxStreak/tVar.music.maxStreak)*len(const.STREAK_COLOURS))-1], const.WIDTH-50, 50)
@@ -68,6 +57,9 @@ def playTutorial():
         gameState=tVar.music.whenToDrop()
         tVar.music.boneStuff()
         if gameState=="done":
+            tVar.nextButtonPressed=False
+            #updating the number of perfects on the song
+            gVar.totalPerfect+=tVar.music.numPerfect
             return "doneTutorial"
         
     return "tutorial"
@@ -172,6 +164,22 @@ def checkPresses(event):
             
         if tVar.nextButton.hoveredOver:
             tVar.nextButtonPressed=True
+            print("next, but clicky")
 
-  
+    #doing this here for reasons
+    if tVar.nextButtonPressed:
+        tVar.popUp=False
+        #keeping a counter of how long the game was paused
+        tVar.timePaused+=pygame.time.get_ticks()-tVar.pauseStarted
+        print("pop up done")
+        #stopping actually showing it
+        if tVar.startHappened:
+            tVar.justStarted=False
+        if tVar.boneHappened:
+            tVar.firstBone=False
+        if tVar.streakHappened:
+            tVar.firstStreak=False
+        if tVar.successHappened:
+            tVar.firstSuccess=False
+        tVar.nextButtonPressed=False
     return "tutorial"

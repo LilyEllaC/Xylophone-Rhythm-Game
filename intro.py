@@ -43,8 +43,15 @@ def showTitleScreen():
     #shop button
     gVar.shopButton.draw()
 
+    #tutorial Stuff
     if not tVar.tutorialPlayed:
         showTutorialPrompt()
+    #pop ups
+    if not tVar.soundHappened and len(gVar.effectsBought)>1:
+        for i,hasHappened in enumerate(tVar.soundsHappened):
+            if not hasHappened:
+                popUp(tVar.xs2[i], tVar.ys2[i], tVar.widths2[i], tVar.heights2[i], tVar.textBoxes2[i], tVar.texts2[i], tVar.locations2[i], tVar.buttonXs2[i], tVar.buttonYs2[i])
+                break
 
 
 def showTutorialPrompt():
@@ -58,8 +65,8 @@ def showTutorialPrompt():
 
 def checkPresses(event, gameState):
     if event.type==pygame.MOUSEBUTTONDOWN:
-        if tVar.tutorialButton.hoveredOver:
-            gameState="doneTutorial"
+        if tVar.tutorialButton.hoveredOver and not tVar.tutorialPlayed:
+            gameState="tutorial"
             tVar.music=classes.Music(tVar.tutorialButton.song)
             tVar.music.playPerfect=False
             tVar.xyloKeys=tVar.music.xyloKeys
@@ -83,8 +90,26 @@ def checkPresses(event, gameState):
         #exiting tutorial
         if tVar.exitButton.hoveredOver:
             tVar.tutorialPlayed=True
+        #other tutorial adjacent stuff
+        if tVar.nextButton.hoveredOver:
+            for i,hasHappened in enumerate(tVar.soundsHappened):
+                if not hasHappened:
+                    tVar.soundsHappened[i]=True
+                    break
         #having a shop button        
         if gVar.shopButton.hoveredOver:
             return "shop"
-        
+
+    
     return gameState
+
+#generic popUp
+def popUp(x, y, width, height, textBox, texts, locations, buttonX, buttonY):
+    tVar.nextButtonPressed=False
+    const.SCREEN.blit(textBox, (x, y))
+    for i, text in enumerate(texts):
+        util.toScreen(text, const.FONT35, const.BLACK, x+width//2, y+height//2+locations[i])
+
+    tVar.nextButton.x=buttonX
+    tVar.nextButton.y=buttonY
+    tVar.nextButton.draw()

@@ -33,7 +33,7 @@ effectNames=["Normal", "Dog Barking", "Food Dish", "Barking", "Human Meow", "Chi
 
 #dealing with the keys
 keys=[pygame.K_1, pygame.K_2, pygame.K_3, pygame.K_4, pygame.K_5, pygame.K_6, pygame.K_7, pygame.K_8, pygame.K_9]
-otherKeys=[pygame.K_a, pygame.K_s, pygame.K_d, pygame.K_f, pygame.K_j, pygame.K_k, pygame.K_l, pygame.K_COLON, pygame.K_QUOTE]
+otherKeys=[pygame.K_a, pygame.K_s, pygame.K_d, pygame.K_f, pygame.K_j, pygame.K_k, pygame.K_l, pygame.K_SEMICOLON, pygame.K_QUOTE]
 otherKeysNames=["A", "S", "D", "F", "J", "K", "L", ";"]
 #words for how on time the hit is
 wordScores=["miss :(", "ok", "great", "perfect!"]
