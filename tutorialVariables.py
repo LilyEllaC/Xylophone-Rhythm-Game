@@ -74,12 +74,79 @@ textBoxDone2=pygame.transform.scale(textBox, (doneWidth2, doneHeight2))
 doneHappened=False
 
 #first time in the shop
+#separating it
 firstShopTime=True
-shopText=["The xylophone sound effect might get a little boring", "so here's a full shop of new sounds!", "The currency in this shop is the number of perfects you've hit", "See your balance over here!", "Click on the sound effect to hear what they sound like", "When you find one you like, hold shift and click on it again to buy it.", "Return to the intro screen to play with them or buy another"]
-shopWidth=300
-shopHeight=50
-textBoxShop=pygame.transform.scale(textBox, (shopWidth, shopHeight))
-shopHappened=False
+shop1Text=["The xylophone sound effect might get a little boring", "so here's a full shop of new sounds!"]
+shopX1=100
+shopY1=200
+shop1Width=300
+shop1Height=50
+textBoxShop1=pygame.transform.scale(textBox, (shop1Width, shop1Height))
+locations1=[]
+for i in range(len(shop1Text)):
+    num=i*30-(len(shop1Text)-1)*15
+    locations1.append(num)
+
+#currency 
+shop2Text=["The currency in this shop is the number of perfects you've hit", "See your balance over here!"]
+shopX2=100
+shopY2=200
+shop2Width=300
+shop2Height=50
+textBoxShop2=pygame.transform.scale(textBox, (shop2Width, shop2Height))
+locations2=[]
+for i in range(len(shop1Text)):
+    num=i*30-(len(shop1Text)-1)*15
+    locations2.append(num)
+
+#listening
+shop3Text=["Click on the sound effect to hear what they sound like"]
+shopX3=100
+shopY3=200
+shop3Width=300
+shop3Height=50
+textBoxShop3=pygame.transform.scale(textBox, (shop3Width, shop3Height))
+locations3=[]
+for i in range(len(shop1Text)):
+    num=i*30-(len(shop1Text)-1)*15
+    locations3.append(num)
+
+#buying
+shop4Text=["When you find one you like, hold shift and click on it again to buy it.", "This one is free"]
+shopX4=100
+shopY4=200
+shop4Width=300
+shop4Height=50
+textBoxShop4=pygame.transform.scale(textBox, (shop4Width, shop4Height))
+locations4=[]
+for i in range(len(shop1Text)):
+    num=i*30-(len(shop1Text)-1)*15
+    locations4.append(num)
+
+#moving on
+shop5Text=["Return to the intro screen to play with them or buy another"]
+shopX5=100
+shopY5=200
+shop5Width=300
+shop5Height=50
+textBoxShop5=pygame.transform.scale(textBox, (shop5Width, shop5Height))
+locations5=[]
+for i in range(len(shop1Text)):
+    num=i*30-(len(shop1Text)-1)*15
+    locations5.append(num)
+
+#which shops have happened
+shopsHappened=[False, False, False, False, False]
+
+xs=[shopX1, shopX2, shopX3, shopX4, shopX5]
+ys=[shopY1, shopY2, shopY3, shopY4, shopY5]
+widths=[shop1Width, shop2Width, shop3Width, shop4Width, shop5Width]
+heights=[shop1Height, shop2Height, shop3Height, shop4Height, shop5Height]
+textBoxes=[textBoxShop1, textBoxShop2, textBoxShop3, textBoxShop4, textBoxShop5]
+texts=[shop1Text, shop2Text, shop3Text, shop4Text, shop5Text]
+locations=[locations1, locations2, locations3, locations4, locations5]
+buttonXs=[shopX1+shop1Width-80, shopX2+shop2Width-80, shopX3+shop3Width-80, shopX4+shop4Width-80, shopX5+shop5Width-80]
+buttonYs=[shopY1, shopY2, shopY3, shopY4, shopY5]
 
 
 #first time after having bought something from the shop

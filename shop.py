@@ -4,6 +4,7 @@ import pygame
 import constants as const
 import utilities as util
 import gameVariables as gVar
+import tutorialVariables as tVar
 
 pygame.mixer.init()
 # pylint: disable=no-member
@@ -22,6 +23,21 @@ def showShop():
         button.draw()
     gVar.quitButton.draw()
     gVar.cheatButton.draw()
+    for i,hasHappened in enumerate(tVar.shopsHappened):
+        if not hasHappened:
+            popUp(tVar.xs[i], tVar.ys[i], tVar.widths[i], tVar.heights[i], tVar.textBoxes[i], tVar.texts[i], tVar.locations[i], tVar.buttonXs[i], tVar.buttonYs[i])
+            break
+
+#generic popUp
+def popUp(x, y, width, height, textBox, texts, locations, buttonX, buttonY):
+    tVar.nextButtonPressed=False
+    const.SCREEN.blit(tVar.textBox, (x, y))
+    for i, text in enumerate(texts):
+        util.toScreen(text, const.FONT35, const.BLACK, x+width//2, y+height//2+locations[i])
+
+    tVar.nextButton.x=buttonX
+    tVar.nextButton.y=buttonY
+    tVar.nextButton.draw()
 
 def checkPresses(event):
     if event.type==pygame.MOUSEBUTTONDOWN:
@@ -42,5 +58,10 @@ def checkPresses(event):
         #cheating
         if gVar.cheatButton.hoveredOver:
             gVar.totalPerfect+=100
+        if tVar.nextButton.hoveredOver:
+            for i,hasHappened in enumerate(tVar.shopsHappened):
+                if not hasHappened:
+                    tVar.shopsHappened[i]=True
+                    break
 
     return "shop"
