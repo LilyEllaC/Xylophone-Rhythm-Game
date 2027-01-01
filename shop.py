@@ -29,6 +29,10 @@ def showShop():
         if not hasHappened:
             popUp(tVar.xs[i], tVar.ys[i], tVar.widths[i], tVar.heights[i], tVar.textBoxes[i], tVar.texts[i], tVar.locations[i], tVar.buttonXs[i], tVar.buttonYs[i])
             break
+    key=pygame.key.get_pressed()
+    if key[pygame.K_RETURN]:
+        tVar.nextButtonPressed=True
+        print("next")
 
 #generic popUp
 def popUp(x, y, width, height, textBox, texts, locations, buttonX, buttonY):

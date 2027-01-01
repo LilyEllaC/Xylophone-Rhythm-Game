@@ -5,6 +5,7 @@ import constants as const
 # pylint: disable=no-member
 # pylint: disable=invalid-name
 
+key=pygame.key.get_pressed()
 
 #getting to the tutorial
 tutorialPlayed=False
@@ -155,9 +156,9 @@ soundHappened=False
 
 #the different texts
 soundText1=["Now that you've bought some sound effects", "click space to flip through them"]
-soundX1=300
+soundX1=200
 soundY1=400
-soundWidth1=300
+soundWidth1=550
 soundHeight1=80
 textBoxSound1=pygame.transform.scale(textBox, (soundWidth1, soundHeight1))
 soundLocations1=[]
@@ -165,27 +166,27 @@ for i in range(len(soundText1)):
     num=i*30-(len(soundText1)-1)*15
     soundLocations1.append(num)
 buttonX1=soundX1+soundWidth1-80
-buttonY1=soundY1+80
+buttonY1=soundY1+40
 
 #showing where to see it
-soundText2=["It'll show up over here which one you are using"]
-soundX2=600
-soundY2=50
-soundWidth2=300
-soundHeight2=50
+soundText2=["It'll show up over here", "which one you are using"]
+soundX2=580
+soundY2=80
+soundWidth2=320
+soundHeight2=110
 textBoxSound2=pygame.transform.scale(textBox, (soundWidth2, soundHeight2))
 soundLocations2=[]
 for i in range(len(soundText2)):
     num=i*30-(len(soundText2)-1)*15
-    soundLocations2.append(num)
+    soundLocations2.append(num-15)
 buttonX2=soundX2+soundWidth2-80
-buttonY2=soundY2+80
+buttonY2=soundY2+65
 
 #telling them to play
-soundText3=["Now you can play this xylophone or", "start an actual level to hear them", "Have fun!"]
+soundText3=["Now you can play this xylophone or", "start an actual level to hear them.", "Have fun!"]
 soundX3=400
 soundY3=200
-soundWidth3=300
+soundWidth3=450
 soundHeight3=130
 textBoxSound3=pygame.transform.scale(textBox, (soundWidth3, soundHeight3))
 soundLocations3=[]

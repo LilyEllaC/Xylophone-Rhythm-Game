@@ -29,8 +29,8 @@ def showTitleScreen():
             gVar.currentEffect+=1
             if gVar.currentEffect>len(gVar.effectsBought)-1:
                 gVar.currentEffect=0
-            for key in gVar.introKeys:
-                key.folder=gVar.effectsBought[gVar.currentEffect]
+            for aKey in gVar.introKeys:
+                aKey.folder=gVar.effectsBought[gVar.currentEffect]
     else:
         gVar.spaceKeyDown=False
         
@@ -38,8 +38,8 @@ def showTitleScreen():
     util.toScreen("Mode: "+gVar.effectNames[gVar.currentEffect], const.FONT20, const.BLACK, const.WIDTH-100, 20)
         
     #having xylophone keys to play with
-    for key in gVar.introKeys:
-        key.draw()
+    for aKey in gVar.introKeys:
+        aKey.draw()
     #shop button
     gVar.shopButton.draw()
 
@@ -52,6 +52,19 @@ def showTitleScreen():
             if not hasHappened:
                 popUp(tVar.xs2[i], tVar.ys2[i], tVar.widths2[i], tVar.heights2[i], tVar.textBoxes2[i], tVar.texts2[i], tVar.locations2[i], tVar.buttonXs2[i], tVar.buttonYs2[i])
                 break
+    key=pygame.key.get_pressed()
+    if key[pygame.K_RETURN]:
+        for i,hasHappened in enumerate(tVar.soundsHappened):
+            if not hasHappened:
+                tVar.soundsHappened[i]=True
+                break
+        print("next")
+    if key[pygame.K_SPACE] and not tVar.soundsHappened[0] and len(gVar.effectsBought)>1:
+        for i,hasHappened in enumerate(tVar.soundsHappened):
+            if not hasHappened:
+                tVar.soundsHappened[i]=True
+                break
+        print("next")
 
 
 def showTutorialPrompt():
@@ -105,7 +118,6 @@ def checkPresses(event, gameState):
 
 #generic popUp
 def popUp(x, y, width, height, textBox, texts, locations, buttonX, buttonY):
-    tVar.nextButtonPressed=False
     const.SCREEN.blit(textBox, (x, y))
     for i, text in enumerate(texts):
         util.toScreen(text, const.FONT35, const.BLACK, x+width//2, y+height//2+locations[i])
