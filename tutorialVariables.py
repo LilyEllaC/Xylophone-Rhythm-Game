@@ -19,10 +19,13 @@ tutorialButton=classes.Buttons(const.WIDTH//2-tButtonWidth//2, const.HEIGHT//2+6
 nextButton=classes.ImagedButtons(0, 0, 62, 34, "nextButton.svg", "nextButtonHovered.svg")
 exitButton=classes.ImagedButtons(const.WIDTH//2+180, const.HEIGHT//2-170, 50, 50, "exitButton.svg", "exitButtonHovered.svg")
 textBox=pygame.image.load("textBox.svg")
+glowingArea=pygame.image.load("glowing.svg")
 nextButtonPressed=False
 
 music=None
 xyloKeys=[]
+
+keyDown=False
 
 
 #sound effects
@@ -37,6 +40,7 @@ startingText=["Keep your eyes on the bones as they fall down the page"]
 startWidth=700
 startHeight=100
 textBoxStart=pygame.transform.scale(textBox, (startWidth, startHeight))
+glowingStart=pygame.transform.scale(glowingArea, (600, 150))
 startHappened=False
 
 #The first bone
@@ -45,6 +49,7 @@ firstBoneText=["Once the bone has starting glowing", "you must press the related
 boneWidth=600
 boneHeight=150
 textBoxBone=pygame.transform.scale(textBox, (boneWidth, boneHeight))
+glowingBone=pygame.transform.scale(glowingArea, (600, 150))
 boneHappened=False
 
 #After Success
@@ -53,6 +58,7 @@ successText=["When you succeed a word will appear.", "It will be either 'perfect
 successWidth=570
 successHeight=200
 textBoxSuccess=pygame.transform.scale(textBox, (successWidth, successHeight))
+glowingSuccess=pygame.transform.scale(glowingArea, (300, 300))
 successHappened=False
 
 #Streak more than 1.05x
@@ -61,6 +67,7 @@ streakText=["If you succeed in hitting it in time your streak will increase", "H
 streakWidth=720
 streakHeight=150
 textBoxStreak=pygame.transform.scale(textBox, (streakWidth, streakHeight))
+glowingStreak=pygame.transform.scale(glowingArea, (300, 300))
 streakHappened=False
 
 #First Done Screen
@@ -69,9 +76,11 @@ doneText=["Congratulations on finishing", "the tutorial song! This shows you you
 doneWidth=520
 doneHeight=130
 textBoxDone1=pygame.transform.scale(textBox, (doneWidth, doneHeight))
+glowingDone1=pygame.transform.scale(glowingArea, (startWidth, startHeight))
 doneWidth2=320
 doneHeight2=120
 textBoxDone2=pygame.transform.scale(textBox, (doneWidth2, doneHeight2))
+glowingDone2=pygame.transform.scale(glowingArea, (startWidth, startHeight))
 doneHappened=False
 
 #first time in the shop
@@ -83,6 +92,7 @@ shopY1=100
 shop1Width=650
 shop1Height=110
 textBoxShop1=pygame.transform.scale(textBox, (shop1Width, shop1Height))
+glowingShop1=pygame.transform.scale(glowingArea, (startWidth, startHeight))
 locations1=[]
 for i in range(len(shop1Text)):
     num=i*30-(len(shop1Text)-1)*15
@@ -95,6 +105,7 @@ shopY2=50
 shop2Width=400
 shop2Height=150
 textBoxShop2=pygame.transform.scale(textBox, (shop2Width, shop2Height))
+glowingShop2=pygame.transform.scale(glowingArea, (startWidth, startHeight))
 locations2=[]
 for i in range(len(shop2Text)):
     num=i*30-(len(shop2Text)-1)*15
@@ -107,6 +118,7 @@ shopY3=100
 shop3Width=350
 shop3Height=110
 textBoxShop3=pygame.transform.scale(textBox, (shop3Width, shop3Height))
+glowingShop3=pygame.transform.scale(glowingArea, (startWidth, startHeight))
 locations3=[]
 for i in range(len(shop3Text)):
     num=i*30-(len(shop3Text)-1)*15
@@ -119,6 +131,7 @@ shopY4=80
 shop4Width=500
 shop4Height=150
 textBoxShop4=pygame.transform.scale(textBox, (shop4Width, shop4Height))
+glowingShop4=pygame.transform.scale(glowingArea, (230, 230))
 locations4=[]
 for i in range(len(shop4Text)):
     num=i*30-(len(shop4Text)-1)*15
@@ -131,6 +144,7 @@ shopY5=65
 shop5Width=350
 shop5Height=120
 textBoxShop5=pygame.transform.scale(textBox, (shop5Width, shop5Height))
+glowingShop5=pygame.transform.scale(glowingArea, (startWidth, startHeight))
 locations5=[]
 for i in range(len(shop5Text)):
     num=i*30-(len(shop5Text)-1)*15
@@ -161,6 +175,7 @@ soundY1=400
 soundWidth1=550
 soundHeight1=80
 textBoxSound1=pygame.transform.scale(textBox, (soundWidth1, soundHeight1))
+glowingSound1=pygame.transform.scale(glowingArea, (startWidth, startHeight))
 soundLocations1=[]
 for i in range(len(soundText1)):
     num=i*30-(len(soundText1)-1)*15
@@ -175,6 +190,7 @@ soundY2=80
 soundWidth2=320
 soundHeight2=110
 textBoxSound2=pygame.transform.scale(textBox, (soundWidth2, soundHeight2))
+glowingSound2=pygame.transform.scale(glowingArea, (startWidth, startHeight))
 soundLocations2=[]
 for i in range(len(soundText2)):
     num=i*30-(len(soundText2)-1)*15
@@ -189,6 +205,7 @@ soundY3=200
 soundWidth3=450
 soundHeight3=130
 textBoxSound3=pygame.transform.scale(textBox, (soundWidth3, soundHeight3))
+glowingSound3=pygame.transform.scale(glowingArea, (startWidth, startHeight))
 soundLocations3=[]
 for i in range(len(soundText3)):
     num=i*30-(len(soundText3)-1)*15

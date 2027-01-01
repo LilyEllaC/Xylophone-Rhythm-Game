@@ -52,13 +52,16 @@ def showTitleScreen():
             if not hasHappened:
                 popUp(tVar.xs2[i], tVar.ys2[i], tVar.widths2[i], tVar.heights2[i], tVar.textBoxes2[i], tVar.texts2[i], tVar.locations2[i], tVar.buttonXs2[i], tVar.buttonYs2[i])
                 break
+    #exiting the pop-ups
     key=pygame.key.get_pressed()
     if key[pygame.K_RETURN]:
-        for i,hasHappened in enumerate(tVar.soundsHappened):
-            if not hasHappened:
-                tVar.soundsHappened[i]=True
+        for i,hasHappened in enumerate(tVar.shopsHappened):
+            if not hasHappened and not tVar.keyDown:
+                tVar.keyDown=True
+                tVar.shopsHappened[i]=True
                 break
-        print("next")
+    else:
+        tVar.keyDown=False
     if key[pygame.K_SPACE] and not tVar.soundsHappened[0] and len(gVar.effectsBought)>1:
         for i,hasHappened in enumerate(tVar.soundsHappened):
             if not hasHappened:
@@ -88,17 +91,21 @@ def checkPresses(event, gameState):
             print("tutorial")
             
             return gameState
-        for button in gVar.buttons:
-            if button.hoveredOver:
-                gameState="game"
-                gVar.music=classes.Music(button.song)
-                gVar.xyloKeys=gVar.music.xyloKeys
-        for button in gVar.buttonsPerfect:
-            if button.hoveredOver:  
-                gameState="game"
-                gVar.music=classes.Music(button.song)
-                gVar.music.playPerfect=True
-                gVar.xyloKeys=gVar.music.xyloKeys
+        if tVar.tutorialPlayed:
+            for button in gVar.buttons:
+                if button.hoveredOver:
+                    gameState="game"
+                    gVar.music=classes.Music(button.song)
+                    gVar.xyloKeys=gVar.music.xyloKeys
+            for button in gVar.buttonsPerfect:
+                if button.hoveredOver:  
+                    gameState="game"
+                    gVar.music=classes.Music(button.song)
+                    gVar.music.playPerfect=True
+                    gVar.xyloKeys=gVar.music.xyloKeys
+            #having a shop button        
+            if gVar.shopButton.hoveredOver:
+                return "shop"
         
         #exiting tutorial
         if tVar.exitButton.hoveredOver:
@@ -109,9 +116,7 @@ def checkPresses(event, gameState):
                 if not hasHappened:
                     tVar.soundsHappened[i]=True
                     break
-        #having a shop button        
-        if gVar.shopButton.hoveredOver:
-            return "shop"
+        
 
     
     return gameState

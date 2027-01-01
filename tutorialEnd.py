@@ -40,6 +40,11 @@ def showEnd():
         popUp1()
     elif not tVar.doneHappened:
         popUp2()
+    key=pygame.key.get_pressed()
+    if key[pygame.K_RETURN]:
+        if tVar.nextButtonPressed:
+            tVar.doneHappened=True
+        tVar.nextButtonPressed=True
 
 
 

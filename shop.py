@@ -31,8 +31,17 @@ def showShop():
             break
     key=pygame.key.get_pressed()
     if key[pygame.K_RETURN]:
-        tVar.nextButtonPressed=True
-        print("next")
+        for i,hasHappened in enumerate(tVar.shopsHappened):
+            if not hasHappened and not tVar.keyDown:
+                tVar.keyDown=True
+                tVar.shopsHappened[i]=True
+                break
+    else:
+        tVar.keyDown=False
+    #specific thing to get the outline
+    if tVar.shopsHappened[2] and not tVar.shopsHappened[3]:
+        const.SCREEN.blit(tVar.glowingShop4, (110, 190))
+
 
 #generic popUp
 def popUp(x, y, width, height, textBox, texts, locations, buttonX, buttonY):
